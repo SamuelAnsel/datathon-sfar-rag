@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inférence – pipeline SFAR</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css">
+<style>
+main{grid-template-columns:minmax(0,360px) minmax(0,1fr) minmax(0,1fr)}
+#form{background:var(--panel);padding:16px}
+#form label{display:block;font-size:13px;color:var(--mute);margin:10px 0 3px}
+#form textarea{width:100%;min-height:120px;resize:vertical;font-size:16px}
+#form input[type=text]{width:100%}
+.optrow{display:grid;grid-template-columns:22px 1fr;gap:6px;align-items:center;margin-bottom:5px}
+#hist{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+#hist li{padding:6px 8px;border-radius:6px;cursor:pointer;display:flex;gap:6px}
+#hist li:hover{background:var(--bg)}
+#hist li b{flex:none}
+#res{padding:18px 24px 60px}
+.rep{font-size:28px;font-weight:700;line-height:1.15;padding:14px 16px;border-radius:12px;background:var(--blue-bg);margin:10px 0}
+#llm{font-size:13px}
+@media(max-width:1100px){main{grid-template-columns:1fr;height:auto}}
+</style>
+</head>
+<body>
+<header><span id="nav"></span><span id="llm" class="mute"></span></header>
+<main>
+  <section id="form">
+    <form id="f">
+      <label for="question">Question</label>
+      <textarea id="question" required placeholder="Ex. Quelle antibioprophylaxie pour une PTH par voie antérieure chez un patient allergique à la pénicilline ?"></textarea>
+      <label>Options de QCM (facultatif)</label>
+      <div id="opts"></div>
+      <label for="rais">Réflexion du modèle</label>
+      <select id="rais"><option value="">défaut du serveur</option><option value="non">aucune</option><option value="auto">si incertain (auto)</option><option value="decision">à l'étape de décision</option><option value="tout">aux deux étapes</option></select>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:12px">
+        <button class="btn pri" id="go" type="submit">Demander <span class="small" style="opacity:.8">Ctrl+Entrée</span></button>
+        <button class="btn" type="button" id="raz">Effacer</button>
+      </div>
+    </form>
+    <h3>Historique</h3>
+    <ul id="hist"></ul>
+  </section>
+  <section id="res" aria-live="polite"><div class="vide">Posez une question : le pipeline la formalise, cherche dans l'arbre, puis le LLM choisit la ligne et répond.<br><br>Les prompts (<code>pipeline.py</code>) sont rechargés à chaque question : modifiez-les et relancez sans redémarrer.</div></section>
+  <section class="viewer">
+    <div class="vbar"><b>Source dans le PDF</b>
+      <span class="leg"><i style="background:#1d5fa8"></i>ligne retenue</span>
+      <span class="leg"><i style="border:2px dashed #8a5a00"></i>candidat cliqué</span></div>
+    <div id="pages"></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="commun.js"></script>
+<script>
+"use strict";
+const {esc, $} = SF;
+$("#nav").innerHTML = SF.onglets("inference.html");
+$("#opts").innerHTML = "ABCD".split("").map(l => `<div class="optrow"><b>${l}</b><input type="text" data-o="${l}" aria-label="Option ${l}"></div>`).join("");
+let A = null, dernier = null;
+const HK = "sfar-inference-historique";
+const hist = () => { try { return JSON.parse(localStorage.getItem(HK)) || []; } catch (e) { return []; } };
+
+function rendreHist() {
+  $("#hist").innerHTML = hist().map((h, i) => `<li data-i="${i}"><b>${esc(h.r.reponse || "?")}</b><span class="mute">${esc(h.q.slice(0, 80))}</span></li>`).join("") || `<li class="mute">Vide</li>`;
+}
+
+function afficher(q, options, r) {
+  dernier = r;
+  const ids = [...new Set(Object.values(r.trace?.lignes_retenues || {}))];
+  const opts = options ? `<ul class="opts">${Object.entries(options).map(([k, t]) => `<li class="${k === r.reponse ? "att" : ""}"><b>${esc(k)}</b> ${esc(t)}</li>`).join("")}</ul>` : "";
+  $("#res").innerHTML = `<h2>${esc(q)}</h2>${opts}
+    <div class="rep">${esc(r.reponse || "—")}</div>
+    <p class="small mute">${r.duree ? r.duree + " s · " : ""}${r.llm ? `${r.llm.appels} appels LLM, ${r.llm.tokens_entree} tokens en entrée, ${r.llm.tokens_sortie} en sortie` : ""}</p>
+    <h3>Source</h3>${ids.map(id => SF.fiche(A.actes.get(id), "pred", {id})).join("") || `<p class="mute">Aucune ligne retenue (hors périmètre ?).</p>`}
+    ${SF.rendreTrace(r.trace, A.actes, A.zones)}`;
+  SF.rendrePages($("#pages"), ids.map(id => ({id, role: "pred", label: "Ligne retenue"})), A.actes);
+}
+
+$("#f").onsubmit = async e => {
+  e.preventDefault();
+  const q = $("#question").value.trim(); if (!q) return;
+  const options = {}; document.querySelectorAll("[data-o]").forEach(i => { if (i.value.trim()) options[i.dataset.o] = i.value.trim(); });
+  const o = Object.keys(options).length ? options : null;
+  $("#go").disabled = true; $("#res").innerHTML = `<div class="vide">Le LLM réfléchit…</div>`;
+  const t0 = performance.now();
+  try {
+    const rep = await fetch("api/demander", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q, options: o, raisonnement: $("#rais").value || null})});
+    const r = await rep.json();
+    if (!rep.ok) { $("#res").innerHTML = `<div class="alerte err">${esc(r.erreur)}</div>`; return; }
+    r.duree = ((performance.now() - t0) / 1000).toFixed(1);
+    afficher(q, o, r);
+    const h = hist(); h.unshift({q, o, r}); localStorage.setItem(HK, JSON.stringify(h.slice(0, 30))); rendreHist();
+  } catch (err) { $("#res").innerHTML = `<div class="alerte err">${esc(err)}</div>`; }
+  finally { $("#go").disabled = false; }
+};
+$("#question").onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("#f").requestSubmit(); };
+$("#raz").onclick = () => { $("#question").value = ""; document.querySelectorAll("[data-o]").forEach(i => i.value = ""); $("#question").focus(); };
+$("#hist").onclick = e => {
+  const li = e.target.closest("li[data-i]"); if (!li) return;
+  const h = hist()[+li.dataset.i]; $("#question").value = h.q;
+  document.querySelectorAll("[data-o]").forEach(i => i.value = h.o?.[i.dataset.o] || "");
+  afficher(h.q, h.o, h.r);
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-aller]"); if (!b || !dernier) return;
+  const id = b.dataset.aller;
+  if (b.dataset.cand && !document.querySelector(`#pages [data-box="${CSS.escape(id)}"]`)) {
+    const ids = [...new Set(Object.values(dernier.trace?.lignes_retenues || {}))];
+    SF.rendrePages($("#pages"), [...ids.map(x => ({id: x, role: "pred", label: "Ligne retenue"})), {id, role: "cand", label: "Candidat"}], A.actes);
+  }
+  SF.allerA($("#pages"), id);
+});
+
+(async () => {
+  A = await SF.chargerArbre(); rendreHist();
+  const c = await (await fetch("api/llm")).json();
+  $("#llm").textContent = c.actif ? `LLM : ${c.base_url} · ${c.modele} · réflexion par défaut : ${c.raisonnement}, budget ${c.budget_reflexion} s · k=${c.k}` : "LLM désactivé";
+})();
+</script>
+</body>
+</html>

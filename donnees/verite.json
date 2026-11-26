@@ -1,0 +1,1238 @@
+{
+ "version": 1,
+ "description": "Source de vérité par question : ligne(s) de l'arbre qui justifient la réponse attendue. statut = proposé (automatique, à vérifier) ou validé (relu).",
+ "questions": {
+  "Q01": {
+   "actes": [
+    "p73-22a763"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q02": {
+   "actes": [
+    "p73-d5e685"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q03": {
+   "actes": [
+    "p73-22a763"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q04": {
+   "actes": [
+    "p73-22a763"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q05": {
+   "actes": [
+    "p75-684b75"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q06": {
+   "actes": [
+    "p76-920a00"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q07": {
+   "actes": [
+    "p38-0efef6"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q08": {
+   "actes": [
+    "p76-366bd3"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q09": {
+   "actes": [
+    "p77-8f2933"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q10": {
+   "actes": [
+    "p76-f154a9"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q11": {
+   "actes": [
+    "p76-2995fc"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q12": {
+   "actes": [
+    "p75-684b75"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q13": {
+   "actes": [
+    "p73-a11b1c"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q14": {
+   "actes": [
+    "p76-366bd3"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q18": {
+   "actes": [
+    "p38-0f42b9"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q19": {
+   "actes": [
+    "p38-e333cc"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q20": {
+   "actes": [
+    "p38-911802"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q21": {
+   "actes": [
+    "p38-3ed224"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q22": {
+   "actes": [
+    "p38-66b3ca"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q23": {
+   "actes": [
+    "p38-c3ad91"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q24": {
+   "actes": [
+    "p38-c3ad91"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q25": {
+   "actes": [
+    "p39-14e429"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q26": {
+   "actes": [
+    "p39-645480"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q27": {
+   "actes": [
+    "p38-0f42b9"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q28": {
+   "actes": [
+    "p38-66b3ca"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q29": {
+   "actes": [
+    "p41-890bb2"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q30": {
+   "actes": [
+    "p41-d84e5a"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q31": {
+   "actes": [
+    "p40-b37ad8"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q32": {
+   "actes": [
+    "p41-667e54"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q33": {
+   "actes": [
+    "p42-4827ed"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q34": {
+   "actes": [
+    "p41-927c18"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q35": {
+   "actes": [
+    "p41-d0607a"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q36": {
+   "actes": [
+    "p45-c0c20a"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q37": {
+   "actes": [
+    "p45-2390fc"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q38": {
+   "actes": [
+    "p45-064e4a"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q39": {
+   "actes": [
+    "p45-454105"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q40": {
+   "actes": [
+    "p43-ae6f66"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q41": {
+   "actes": [
+    "p44-79a57d"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q42": {
+   "actes": [
+    "p43-a79c75"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q43": {
+   "actes": [
+    "p41-b56f0c"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q44": {
+   "actes": [
+    "p47-b362c6"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q45": {
+   "actes": [
+    "p48-e6237f"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q46": {
+   "actes": [
+    "p49-c9356e"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q47": {
+   "actes": [
+    "p49-7dc537"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q48": {
+   "actes": [
+    "p47-b793ca"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q49": {
+   "actes": [
+    "p50-a3b6d5"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q50": {
+   "actes": [
+    "p51-8a00c2"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q51": {
+   "actes": [
+    "p50-c08a14"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q52": {
+   "actes": [
+    "p54-000714"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q53": {
+   "actes": [
+    "p54-221182"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q54": {
+   "actes": [
+    "p55-00b040"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q55": {
+   "actes": [
+    "p57-ajout-augmentation-implant"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q56": {
+   "actes": [
+    "p64-9e6df6"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q57": {
+   "actes": [
+    "p57-98d340"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q58": {
+   "actes": [
+    "p58-9c64af"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q59": {
+   "actes": [
+    "p58-a2de3c"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q60": {
+   "actes": [
+    "p58-d79e6d"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q61": {
+   "actes": [
+    "p59-389745"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q62": {
+   "actes": [
+    "p59-e5f81a"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q63": {
+   "actes": [
+    "p60-18dc84"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q64": {
+   "actes": [
+    "p61-fb4d34"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q65": {
+   "actes": [
+    "p64-27dd2f"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q66": {
+   "actes": [
+    "p65-49ca42"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q67": {
+   "actes": [
+    "p65-d07cd9"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q68": {
+   "actes": [
+    "p66-56c18b"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q69": {
+   "actes": [
+    "p66-760237"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q70": {
+   "actes": [
+    "p66-676c11"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q71": {
+   "actes": [
+    "p67-f7be2b"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q72": {
+   "actes": [
+    "p67-297ca6"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q73": {
+   "actes": [
+    "p70-64f091"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q74": {
+   "actes": [
+    "p67-f47233"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q75": {
+   "actes": [
+    "p68-b35376"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q76": {
+   "actes": [
+    "p68-e7025e"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q77": {
+   "actes": [
+    "p69-d2e02a"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q78": {
+   "actes": [
+    "p68-d23cb7"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q79": {
+   "actes": [
+    "p70-17fcc4"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q80": {
+   "actes": [
+    "p70-d497bd"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q81": {
+   "actes": [
+    "p70-89eeff"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q82": {
+   "actes": [
+    "p70-8e6435"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q83": {
+   "actes": [
+    "p69-e226f2"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q84": {
+   "actes": [
+    "p69-b90363"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q85": {
+   "actes": [
+    "p54-d2fc26"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q86": {
+   "actes": [
+    "p79-aa5710"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q87": {
+   "actes": [
+    "p79-7788e9"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q88": {
+   "actes": [
+    "p79-2c0962"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q89": {
+   "actes": [
+    "p80-108cd8"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q91": {
+   "actes": [
+    "p80-6803d6"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q92": {
+   "actes": [
+    "p81-4bff40"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q93": {
+   "actes": [
+    "p81-a31c24"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q94": {
+   "actes": [
+    "p82-9f81ce"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q95": {
+   "actes": [
+    "p82-05fbd0"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q96": {
+   "actes": [
+    "p82-0330b6"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q97": {
+   "actes": [
+    "p82-2bd68e"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q98": {
+   "actes": [
+    "p83-47d12e"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q99": {
+   "actes": [
+    "p83-3d3573"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q100": {
+   "actes": [
+    "p83-366dfa"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q101": {
+   "actes": [
+    "p83-94cfe7"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q102": {
+   "actes": [
+    "p85-f24cb1"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q103": {
+   "actes": [
+    "p85-606071"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q104": {
+   "actes": [
+    "p84-3bfb9d"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q105": {
+   "actes": [
+    "p86-df695e"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q106": {
+   "actes": [
+    "p88-20cde6"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q107": {
+   "actes": [
+    "p88-345a22"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q108": {
+   "actes": [
+    "p88-96d8ea"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q109": {
+   "actes": [
+    "p88-2b46d4"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q110": {
+   "actes": [
+    "p88-d8ffff"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q111": {
+   "actes": [
+    "p89-6de63f"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q112": {
+   "actes": [
+    "p60-deea56"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q113": {
+   "actes": [
+    "p89-610c08"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q114": {
+   "actes": [
+    "p89-d07567"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q115": {
+   "actes": [
+    "p89-f794f0"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q116": {
+   "actes": [
+    "p89-1a7c43"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q117": {
+   "actes": [
+    "p42-01ded7"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q118": {
+   "actes": [
+    "p42-5b40ae"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q119": {
+   "actes": [
+    "p42-2c5c02"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q120": {
+   "actes": [
+    "p41-f1b0b3"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q121": {
+   "actes": [
+    "p42-825648"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q122": {
+   "actes": [
+    "p41-7ba55a"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q123": {
+   "actes": [
+    "p41-5e47df"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q124": {
+   "actes": [
+    "p42-ccb75a"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q125": {
+   "actes": [
+    "p58-3dab89"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q126": {
+   "actes": [
+    "p50-e639fc"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q127": {
+   "actes": [
+    "p51-5261b1"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q128": {
+   "actes": [
+    "p51-207f28"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q129": {
+   "actes": [
+    "p50-d760f7"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q130": {
+   "actes": [
+    "p47-1c4d1c"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q131": {
+   "actes": [
+    "p48-b87f83"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q133": {
+   "actes": [
+    "p58-9eff8b"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q134": {
+   "actes": [
+    "p58-4cb212"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q135": {
+   "actes": [
+    "p57-ae9804"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q136": {
+   "actes": [
+    "p59-571535"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q137": {
+   "actes": [
+    "p58-72f041"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q138": {
+   "actes": [
+    "p59-da4418"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q139": {
+   "actes": [
+    "p73-22a763"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q141": {
+   "actes": [
+    "p73-22a763"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q142": {
+   "actes": [
+    "p75-684b75"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q143": {
+   "actes": [
+    "p76-c1cc62"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q144": {
+   "actes": [
+    "p38-3ed224"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q145": {
+   "actes": [
+    "p38-0efef6"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q146": {
+   "actes": [
+    "p41-890bb2"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q147": {
+   "actes": [
+    "p45-c0c20a"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q149": {
+   "actes": [
+    "p53-7ab9d9"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q151": {
+   "actes": [
+    "p57-98d340"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q153": {
+   "actes": [
+    "p67-f7be2b"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q154": {
+   "actes": [
+    "p66-301343"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q156": {
+   "actes": [
+    "p66-676c11"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q158": {
+   "actes": [
+    "p80-2797e7"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q159": {
+   "actes": [
+    "p81-3e13fe"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q164": {
+   "actes": [
+    "p42-4827ed"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q166": {
+   "actes": [
+    "p51-e226f9"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q167": {
+   "actes": [
+    "p47-b362c6"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q169": {
+   "actes": [
+    "p47-1c4d1c"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q170": {
+   "actes": [
+    "p58-9eff8b"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  },
+  "Q171": {
+   "actes": [
+    "p41-7ba55a"
+   ],
+   "statut": "proposé",
+   "origine": "prototype hors ligne (réponse correcte)",
+   "commentaire": ""
+  }
+ }
+}

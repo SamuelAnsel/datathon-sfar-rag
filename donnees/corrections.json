@@ -1,0 +1,214 @@
+{
+ "version": 1,
+ "actes": {
+  "p41-667e54": {
+   "modifs": {
+    "reponse_canonique": "Amoxicilline/Clavulanate",
+    "molecule_brute": "Amoxicilline/Clavulanate",
+    "dose": "2g IVL",
+    "reinjection": "1g si durée > 2h, puis toutes les 2h jusqu'à fin de chirurgie *"
+   },
+   "statut": "corrigé",
+   "auteur": "Claude (pré-revue sur image de page)",
+   "date": "2026-11-25",
+   "commentaire": "Le texte « Ertapénème 2g IVL (dose unique) » est présent dans la couche texte du PDF mais n'est pas visible sur la page (texte masqué) : seule l'amoxicilline/clavulanate est affichée."
+  },
+  "p53-3c679f": {
+   "modifs": {
+    "reponse_canonique": "Amoxicilline/Clavulanate ou Céfazoline ou Céfuroxime (au choix)",
+    "molecule_brute": "Au choix :\nAmoxicilline/Clavulanate\nou\nCéfazoline\nou\nCéfuroxime",
+    "dose": "2g IVL\n2g IVL\n1,5g IVL",
+    "reinjection": "Identique aux autres actes d'exérèse pulmonaire",
+    "force": "◉◉◉ (GRADE 1) **",
+    "molecules": [
+     {
+      "nom": "Amoxicilline/Clavulanate",
+      "role": "au_choix"
+     },
+     {
+      "nom": "Céfazoline",
+      "role": "au_choix"
+     },
+     {
+      "nom": "Céfuroxime",
+      "role": "au_choix"
+     }
+    ]
+   },
+   "statut": "corrigé",
+   "auteur": "Claude (pré-revue sur image de page)",
+   "date": "2026-11-25",
+   "commentaire": "Dernier acte de la cellule fusionnée « Au choix » : l'encadré * a coupé la ligne à l'extraction."
+  },
+  "p57-c2c90c": {
+   "modifs": {
+    "libelle": "Chirurgie d'augmentation mammaire — Sans pose d'implant (lipofilling) : > 200 mL ou durée > 2h",
+    "reponse_canonique": "Céfazoline",
+    "molecule_brute": "Céfazoline",
+    "molecules": [
+     {
+      "nom": "Céfazoline",
+      "role": "premiere_intention"
+     }
+    ]
+   },
+   "statut": "corrigé",
+   "auteur": "Claude (pré-revue sur image de page)",
+   "date": "2026-11-25",
+   "commentaire": "Trois niveaux d'imbrication : deux sous-cas fusionnés en une ligne. Le cas « Avec pose d'implant » est ajouté séparément."
+  },
+  "p57-c52d63": {
+   "modifs": {
+    "libelle": "Chirurgie d'augmentation mammaire — Gonflage d'expandeur"
+   },
+   "statut": "corrigé",
+   "auteur": "Claude (pré-revue sur image de page)",
+   "date": "2026-11-25",
+   "commentaire": "Parent du sous-cas mal rattaché."
+  },
+  "p84-2d8e3d": {
+   "modifs": {
+    "libelle": "Ponction de lésion kystique pancréatique avec facteur(s) de risque d'infection liés au geste endoscopique (saignement intra-kystique, absence de vidange complète de la lésion kystique après ponction) et/ou au patient (contexte d'immunosuppression, ou haut risque infectieux)",
+    "reponse_canonique": "Céfoxitine",
+    "molecule_brute": "Céfoxitine",
+    "dose": "2g IVL",
+    "reinjection": "Dose unique",
+    "molecules": [
+     {
+      "nom": "Céfoxitine",
+      "role": "premiere_intention"
+     }
+    ]
+   },
+   "statut": "corrigé",
+   "auteur": "Claude (pré-revue sur image de page)",
+   "date": "2026-11-25",
+   "commentaire": "Libellé à cheval sur deux lignes du tableau : la fin a été prise pour un acte distinct."
+  },
+  "p84-de4a1b": {
+   "modifs": {},
+   "statut": "rejeté",
+   "auteur": "Claude (pré-revue sur image de page)",
+   "date": "2026-11-25",
+   "commentaire": "Fragment du libellé précédent (fusionné dans p84-2d8e3d)."
+  },
+  "p85-5e2ca8": {
+   "modifs": {
+    "reponse_canonique": "Ciprofloxacine",
+    "molecules": [
+     {
+      "nom": "Ciprofloxacine",
+      "role": "premiere_intention"
+     },
+     {
+      "nom": "Ceftriaxone",
+      "role": "alternative"
+     }
+    ]
+   },
+   "statut": "corrigé",
+   "auteur": "Claude (pré-revue sur image de page)",
+   "date": "2026-11-25",
+   "commentaire": "Ciprofloxacine 7 jours ; Ceftriaxone si cirrhose avancée, hospitalisation > 48h ou quinolone au long cours. « norfloxacine » détectée à tort comme ofloxacine."
+  },
+  "p39-e2eb35": {
+   "modifs": {
+    "libelle": "Stent des artères cervicales et cérébrales"
+   },
+   "statut": "corrigé",
+   "auteur": "Claude (pré-revue sur image de page)",
+   "date": "2026-11-25",
+   "commentaire": "Puce manquante dans le PDF : « Angioplastie … » ajouté comme acte séparé."
+  }
+ },
+ "ajouts": [
+  {
+   "tableau_id": "P4.T1",
+   "section_titre": "Transplantation mono ou bipulmonaire avec ou sans circulation extra-corporelle",
+   "acte": {
+    "id": "p55-ajout-transplantation-pulm",
+    "libelle": "Transplantation mono ou bipulmonaire avec ou sans circulation extra-corporelle",
+    "reponse_canonique": "Antibioprophylaxie individualisée (avis spécialisé)",
+    "molecule_brute": "Compte tenu de l'absence de littérature sur ce sujet, de la diversité des situations cliniques et des pratiques des différents centres, il n'est pas possible de recommander une antibioprophylaxie consensuelle unique",
+    "force": "◉◎◎ (Avis d'experts)",
+    "source": {
+     "page": 55,
+     "bbox": [
+      40,
+      690,
+      563,
+      735
+     ]
+    },
+    "statut": "corrigé",
+    "revue": {
+     "auteur": "Claude (pré-revue sur image de page)",
+     "date": "2026-11-25",
+     "commentaire": "Ligne sans cellule « Molécules » : non extraite automatiquement."
+    }
+   }
+  },
+  {
+   "section_id": "P5.T1.S2",
+   "acte": {
+    "id": "p57-ajout-augmentation-implant",
+    "libelle": "Chirurgie d'augmentation mammaire — Avec pose d'implant (implants siliconés, prothèse d'expansion)",
+    "reponse_canonique": "Céfazoline",
+    "molecules": [
+     {
+      "nom": "Céfazoline",
+      "role": "premiere_intention"
+     }
+    ],
+    "molecule_brute": "Céfazoline",
+    "dose": "2g IVL",
+    "reinjection": "1g si durée > 4h, puis toutes les 4h jusqu'à fin de chirurgie",
+    "force": "◉◎◎ (Avis d'experts)",
+    "notes": [
+     "# Pas d'indication à prolonger l'antibioprophylaxie au-delà de la fin de chirurgie [◉◉◎ (GRADE 2)]"
+    ],
+    "source": {
+     "page": 57,
+     "bbox": [
+      39,
+      255,
+      563,
+      330
+     ]
+    },
+    "statut": "corrigé",
+    "revue": {
+     "auteur": "Claude (pré-revue sur image de page)",
+     "date": "2026-11-25",
+     "commentaire": "Sous-cas séparé de p57-c2c90c."
+    }
+   }
+  },
+  {
+   "section_id": "P1.T1.S8",
+   "acte": {
+    "id": "p39-ajout-angioplastie",
+    "libelle": "Angioplastie des artères cervicales et cérébrales",
+    "reponse_canonique": "Pas d'antibioprophylaxie",
+    "molecule_brute": "PAS D'ANTIBIOPROPHYLAXIE",
+    "force": "◉◎◎ (Avis d'experts)",
+    "source": {
+     "page": 39,
+     "bbox": [
+      32,
+      385,
+      563,
+      500
+     ]
+    },
+    "statut": "corrigé",
+    "revue": {
+     "auteur": "Claude (pré-revue sur image de page)",
+     "date": "2026-11-25",
+     "commentaire": "Séparé de « Stent des artères … » (puce manquante)."
+    }
+   }
+  }
+ ],
+ "tableaux": {}
+}

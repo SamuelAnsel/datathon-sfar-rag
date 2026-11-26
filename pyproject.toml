@@ -1,0 +1,27 @@
+[project]
+name = "sfar-arbre"
+version = "0.2.0"
+description = "Arbre de décision SFAR antibioprophylaxie : revue web, pipeline LLM (passerelle LibreDataHub via ldh_llm, ou serveur local) et benchmark"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+    "pdfplumber>=0.11",  # extraction (optionnelle), extraits R1.x, rendu des pages (pypdfium2)
+    "openai>=1.40",      # client renvoyé par ldh_llm.client(projet) (déjà présent sur LibreDataHub)
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+sfar-arbre = "sfar_arbre.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sfar_arbre"]
+
+[tool.ruff]
+line-length = 160

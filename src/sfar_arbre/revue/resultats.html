@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résultats du benchmark SFAR</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css">
+<style>
+main{grid-template-columns:minmax(0,290px) minmax(0,1fr) minmax(0,1fr)}
+#liste{background:var(--panel);padding:6px 0}
+.item{display:flex;gap:8px;align-items:flex-start;padding:6px 12px;cursor:pointer;border-left:3px solid transparent;font-size:14.5px}
+.item:hover{background:var(--bg)}.item.on{background:var(--bg);border-left-color:var(--blue)}
+.item .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}
+.dot.ok{background:var(--teal)}.dot.ko{background:var(--coral)}.dot.err{background:var(--amber)}
+.item .id{font-weight:700;width:42px;flex:none}
+.item .src{flex:none;font-size:12px;margin-left:auto;color:var(--mute)}
+#detail{padding:18px 24px 60px}
+#scores{font-size:14px;color:var(--mute)}
+#scores b{color:var(--ink)}
+.picker{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;display:none}
+.picker.on{display:block}
+.picker input{width:100%}
+.picker ul{list-style:none;margin:6px 0 0;padding:0;max-height:260px;overflow:auto}
+.picker li{padding:5px 8px;border-radius:6px;cursor:pointer;font-size:14px}
+.picker li:hover{background:var(--panel)}.picker li.sel{background:var(--teal-bg)}
+.verbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+@media(max-width:1100px){main{grid-template-columns:1fr;height:auto}main>*{max-height:none;border:0}}
+</style>
+</head>
+<body>
+<header>
+  <span id="nav"></span>
+  <label class="small">Benchmark <select id="run"></select></label>
+  <span id="scores"></span>
+  <span style="flex:1"></span>
+  <div id="filtres" role="group" aria-label="Filtre" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+  <select id="type" aria-label="Type"><option value="">Tous types</option><option value="open">Ouvertes</option><option value="mcq">QCM</option></select>
+  <input id="q" type="search" placeholder="Chercher (id, texte)…" aria-label="Chercher" style="width:180px">
+</header>
+<main>
+  <nav id="liste" aria-label="Questions"></nav>
+  <section id="detail" aria-live="polite"><div class="vide">Chargement…</div></section>
+  <section class="viewer">
+    <div class="vbar"><b>Source dans le PDF</b>
+      <span class="leg"><i style="background:#1d5fa8"></i>prédiction</span>
+      <span class="leg"><i style="background:#0f7f73"></i>vérité</span>
+      <span class="leg"><i style="border:2px dashed #8a5a00"></i>candidat cliqué</span></div>
+    <div id="pages"></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="commun.js"></script>
+<script>
+"use strict";
+const {esc, $} = SF;
+$("#nav").innerHTML = SF.onglets("resultats.html");
+let A = null, run = null, verite = {}, lignes = [], vis = [], cur = -1, filtre = "toutes";
+
+const etat = d => d.erreur ? "err" : d.officiel ? "ok" : "ko";
+const predIds = d => [...new Set(Object.values(d.trace?.lignes_retenues || {}))];
+const verIds = d => verite[d.id]?.actes || [];
+const accord = d => { const p = predIds(d), v = verIds(d); return !v.length ? null : p.some(x => v.includes(x)); };
+
+const FILTRES = [
+  ["toutes", "Toutes", () => true],
+  ["fausses", "Fausses", d => !d.officiel],
+  ["erreurs", "Erreurs", d => !!d.erreur],
+  ["diff", "Source ≠ vérité", d => accord(d) === false],
+  ["sansv", "Sans vérité", d => !verIds(d).length],
+  ["proposee", "Vérité à valider", d => verite[d.id]?.statut === "proposé"],
+  ["reflexion", "Avec réflexion", d => !!d.trace?.mesures?.decision?.reflexion],
+  ["coupee", "Réflexion coupée", d => !!d.trace?.mesures?.decision?.coupure],
+  ["lent", "> 30 s", d => d.duree_s > 30],
+];
+
+function rendreFiltres() {
+  $("#filtres").innerHTML = FILTRES.map(([k, t, f]) =>
+    `<button class="chip" data-f="${k}" aria-pressed="${k === filtre}">${t}<span class="n">${lignes.filter(f).length}</span></button>`).join("");
+}
+
+function rendreListe() {
+  const f = FILTRES.find(x => x[0] === filtre)[2], ty = $("#type").value, q = $("#q").value.trim().toLowerCase();
+  vis = lignes.filter(d => f(d) && (!ty || d.type === ty) && (!q || (d.id + " " + d.question + " " + (d.titre || "")).toLowerCase().includes(q)));
+  $("#liste").innerHTML = vis.map((d, i) => {
+    const ac = accord(d);
+    return `<div class="item ${lignes.indexOf(d) === cur ? "on" : ""}" data-i="${lignes.indexOf(d)}" tabindex="0">
+      <span class="dot ${etat(d)}"></span><span class="id">${esc(d.id)}</span>
+      <span>${esc(d.titre || d.question.slice(0, 60))}</span>
+      <span class="src" title="durée">${d.duree_s != null ? Math.round(d.duree_s) + " s" : ""}</span>
+      <span class="src" title="source prédite vs vérité">${ac === null ? "" : ac ? "src ✓" : "src ≠"}</span></div>`;
+  }).join("") || `<div class="vide">Aucune question.</div>`;
+}
+
+function rendreScores() {
+  const r = run.resume || {}, o = r.officiel?.global, s = r.strict?.global;
+  const pct = t => t && t.taux != null ? `${(100 * t.taux).toFixed(1)} %` : "–";
+  const avecV = lignes.filter(d => verIds(d).length), acc = avecV.filter(d => accord(d)).length;
+  const la = r.latence;
+  const lat = la?.total ? ` · temps médian <b>${la.mediane_s} s</b>, p95 <b>${la.p95_s} s</b>` : "";
+  $("#scores").innerHTML = `${r.llm?.raisonnement && r.llm.raisonnement !== "non" ? `réflexion : <b>${esc(r.llm.raisonnement)}</b> · ` : ""}officiel <b>${pct(o)}</b> · strict <b>${pct(s)}</b> · source = vérité <b>${acc}/${avecV.length}</b>${lat}`;
+}
+
+function ouvrir(i) {
+  cur = i; const d = lignes[i]; if (!d) return;
+  location.hash = encodeURIComponent(run.nom) + "/" + d.id;
+  document.querySelectorAll(".item").forEach(e => e.classList.toggle("on", +e.dataset.i === i));
+  const p = predIds(d), vr = verite[d.id], v = verIds(d), ac = accord(d);
+  const opts = d.options ? `<ul class="opts">${Object.entries(d.options).map(([k, t]) =>
+      `<li class="${k === d.attendu ? "att" : ""} ${k === d.reponse ? "pre" : ""}"><b>${esc(k)}</b> ${esc(t)}<span class="t">${k === d.attendu ? "attendu" : ""}${k === d.reponse ? (k === d.attendu ? " · prédit" : "prédit") : ""}</span></li>`).join("")}</ul>` : "";
+  const bothIds = p.filter(x => v.includes(x));
+  const fichesPred = p.map(id => SF.fiche(A.actes.get(id), v.includes(id) ? "both" : "pred", {id})).join("")
+    || `<p class="mute">Le LLM n'a retenu aucune ligne.</p>`;
+  const fichesVer = v.filter(id => !bothIds.includes(id)).map(id => SF.fiche(A.actes.get(id), "ver", {id})).join("");
+  const statutV = !v.length ? `<span class="badge">aucune</span>` : `<span class="badge ${vr.statut === "validé" ? "ok" : "err"}">${esc(vr.statut)}</span> <span class="small mute">${esc(vr.origine || "")}</span>`;
+  const msg = ac === null ? "" : ac ? `<div class="alerte ok">La prédiction cite la ligne de vérité.</div>` : `<div class="alerte ko">La ligne citée par la prédiction n'est pas la ligne de vérité.</div>`;
+  $("#detail").innerHTML = `
+    <div class="small mute">${esc(d.id)} · ${d.type === "mcq" ? "QCM" : "ouverte"} · ${d.duree_s ?? "?"} s</div>
+    <h2>${esc(d.question)}</h2>${opts}
+    <div class="duo"><div class="${etat(d) === "ok" ? "ok" : "ko"}"><label>Réponse du pipeline</label><b>${esc(d.reponse || "—")}</b>
+      <div class="small">${d.officiel ? "correct (officiel)" : "faux (officiel)"}${d.type === "open" ? (d.strict ? " · strict ✓" : " · strict ✗") : ""}</div></div>
+      <div><label>Réponse attendue</label><b>${esc(d.attendu)}</b></div></div>
+    ${d.erreur ? `<div class="alerte err">${esc(d.erreur)}</div>` : ""}
+    ${msg}
+    <h3>Source de la prédiction</h3>${fichesPred}
+    <h3>Source de vérité</h3>
+    <div class="verbar">${statutV}
+      ${vr?.statut === "proposé" ? `<button class="btn ok" id="vval">Valider</button>` : ""}
+      ${p.length && (ac !== true || vr?.statut !== "validé") ? `<button class="btn" id="vpred">Prendre la prédiction comme vérité</button>` : ""}
+      <button class="btn" id="vmod">Choisir les lignes…</button></div>
+    ${fichesVer}
+    <div class="picker" id="picker"><input type="search" id="pq" placeholder="Chercher une ligne de l'arbre (acte, section, molécule)…" aria-label="Chercher une ligne">
+      <ul id="pres"></ul>
+      <div class="verbar"><span class="small mute" id="psel"></span><span style="flex:1"></span>
+        <input type="text" id="pcom" placeholder="Commentaire (optionnel)" style="flex:1 1 200px" value="${esc(vr?.commentaire || "")}">
+        <button class="btn ok" id="psave">Enregistrer comme vérité validée</button></div></div>
+    ${vr?.commentaire ? `<p class="small mute">Commentaire : ${esc(vr.commentaire)}</p>` : ""}
+    ${SF.rendreTrace(d.trace, A.actes, A.zones, v)}`;
+  SF.rendrePages($("#pages"), SF.marques(p, v), A.actes);
+  $("#pages").scrollTop = 0;
+  const sel = new Set(v);
+  const majSel = () => { $("#psel").textContent = sel.size ? `${sel.size} ligne(s) : ${[...sel].map(x => A.actes.get(x)?.libelle || x).join(" ; ")}` : "Aucune ligne (enregistrer supprime la vérité)"; };
+  const chercher = () => {
+    const q = $("#pq").value.trim().toLowerCase(); const mots = q.split(/\s+/).filter(Boolean);
+    const res = [...A.actes.values()].filter(a => { const t = (a.libelle + " " + a._s.titre + " " + a._t.titre + " " + a.reponse_canonique).toLowerCase(); return mots.every(m => t.includes(m)); }).slice(0, 60);
+    $("#pres").innerHTML = res.map(a => `<li data-id="${esc(a.id)}" class="${sel.has(a.id) ? "sel" : ""}">${sel.has(a.id) ? "✓ " : ""}<b>${esc(a.libelle)}</b> <span class="small mute">${esc(a._s.id)} ${esc(a._s.titre)} → ${esc(a.reponse_canonique)}</span></li>`).join("");
+  };
+  $("#vmod").onclick = () => { $("#picker").classList.toggle("on"); majSel(); $("#pq").value = d.titre || ""; chercher(); $("#pq").focus(); };
+  $("#pq").oninput = chercher;
+  $("#pres").onclick = e => { const li = e.target.closest("li"); if (!li) return; sel.has(li.dataset.id) ? sel.delete(li.dataset.id) : sel.add(li.dataset.id); chercher(); majSel(); };
+  $("#psave").onclick = () => enregistrerV(d.id, [...sel], "validé", "revue manuelle", $("#pcom").value);
+  if ($("#vval")) $("#vval").onclick = () => enregistrerV(d.id, v, "validé", vr.origine, vr.commentaire);
+  if ($("#vpred")) $("#vpred").onclick = () => enregistrerV(d.id, p, "validé", "prédiction adoptée", vr?.commentaire || "");
+}
+
+async function enregistrerV(qid, actes, statut, origine, commentaire) {
+  const r = await fetch(`api/verite/${encodeURIComponent(qid)}`, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({actes, statut, origine, commentaire})});
+  const j = await r.json(); if (!r.ok) { SF.toast(j.erreur || "Erreur"); return; }
+  if (actes.length) verite[qid] = j; else delete verite[qid];
+  SF.toast("Vérité enregistrée"); rendreFiltres(); rendreListe(); rendreScores(); ouvrir(cur);
+}
+
+async function chargerRun(nom, qid) {
+  run = await (await fetch(`api/run/${encodeURIComponent(nom)}`, {cache: "no-store"})).json();
+  lignes = run.lignes; rendreFiltres(); rendreListe(); rendreScores();
+  const i = qid ? lignes.findIndex(d => d.id === qid) : -1;
+  ouvrir(i >= 0 ? i : lignes.indexOf(vis[0]));
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-aller]"); if (!b) return;
+  const id = b.dataset.aller;
+  if (b.dataset.cand && !document.querySelector(`#pages [data-box="${CSS.escape(id)}"]`)) {
+    const d = lignes[cur];
+    SF.rendrePages($("#pages"), [...SF.marques(predIds(d), verIds(d)), {id, role: "cand", label: "Candidat"}], A.actes);
+  }
+  SF.allerA($("#pages"), id);
+});
+$("#filtres").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; filtre = b.dataset.f; rendreFiltres(); rendreListe(); };
+$("#liste").onclick = e => { const it = e.target.closest(".item"); if (it) ouvrir(+it.dataset.i); };
+$("#liste").onkeydown = e => { if (e.key === "Enter") { const it = e.target.closest(".item"); if (it) ouvrir(+it.dataset.i); } };
+$("#type").onchange = rendreListe; $("#q").oninput = rendreListe;
+$("#run").onchange = () => chargerRun($("#run").value);
+document.addEventListener("keydown", e => {
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  const j = vis.indexOf(lignes[cur]);
+  if (e.key === "j" || e.key === "ArrowDown") { e.preventDefault(); if (vis[j + 1]) ouvrir(lignes.indexOf(vis[j + 1])); }
+  if (e.key === "k" || e.key === "ArrowUp") { e.preventDefault(); if (vis[j - 1]) ouvrir(lignes.indexOf(vis[j - 1])); }
+});
+
+(async () => {
+  A = await SF.chargerArbre();
+  verite = (await (await fetch("api/verite", {cache: "no-store"})).json()).questions || {};
+  const runs = await (await fetch("api/runs", {cache: "no-store"})).json();
+  if (!runs.length) { $("#detail").innerHTML = `<div class="vide">Aucun benchmark trouvé dans le dossier de résultats.<br>Lancez <code>sfar-arbre bench</code>, ou <code>sfar-arbre revue --resultats CHEMIN</code>.</div>`; return; }
+  $("#run").innerHTML = runs.map(r => `<option value="${esc(r.nom)}">${esc(r.nom)}${r.resume?.officiel ? ` — ${(100 * r.resume.officiel.global.taux).toFixed(1)} %` : ""}</option>`).join("");
+  const [h, qid] = decodeURIComponent(location.hash.slice(1)).split("/");
+  if (h && runs.some(r => r.nom === h)) $("#run").value = h;
+  chargerRun($("#run").value, qid);
+})();
+</script>
+</body>
+</html>

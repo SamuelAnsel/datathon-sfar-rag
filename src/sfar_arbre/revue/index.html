@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revue de l'arbre SFAR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinique, calme, outil de relecture ligne à ligne.
+   IDEA: la feuille de relecture d'un protocole, posée à côté de la page source.
+   PICTURE: la page du PDF avec la ligne surlignée, à côté de la fiche de l'acte.
+   COLOUR and TYPE: blanc, encre ardoise, sarcelle (validé), corail (allergie, alertes) ; Source Sans 3.
+   LAYOUT: arbre | fiche | page source ; empilé sous 1000px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#12161a);--panel:light-dark(#f4f6f7,#1a2026);--line:light-dark(#dde3e6,#2b343c);
+--ink:light-dark(#18232b,#e7edf0);--mute:light-dark(#5b6a74,#9aabb6);
+--teal:light-dark(#0f7f73,#4fd1bd);--teal-bg:light-dark(#e2f4f1,#123a35);
+--coral:light-dark(#c8452f,#ff8a73);--coral-bg:light-dark(#fdece8,#3d1f1a);
+--amber:light-dark(#8a5a00,#f3c35a);--amber-bg:light-dark(#fff4d6,#3a2f12);
+--blue:light-dark(#1d5fa8,#8cbcf0);--blue-bg:light-dark(#e6f0fb,#162a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+h1{font-size:20px;margin:0;font-weight:700}
+.prog{flex:1 1 220px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.bar{flex:1;height:10px;border-radius:5px;background:var(--panel);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#q{border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px;width:220px;background:var(--bg)}
+main{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,1.05fr);height:calc(100vh - 66px)}
+#tree,#card,#viewer{overflow:auto;border-right:1px solid var(--line)}
+#tree{background:var(--panel);font-size:14px;padding:8px 0}
+#tree details{padding-left:10px}#tree summary{cursor:pointer;padding:4px 8px;font-weight:600;list-style-position:outside}
+#tree .sec{color:var(--mute);font-size:12.5px;padding:6px 8px 2px 18px;text-transform:none}
+.row{display:flex;gap:8px;align-items:flex-start;padding:5px 8px 5px 18px;cursor:pointer;border-left:3px solid transparent}
+.row:hover{background:var(--bg)}.row.on{background:var(--bg);border-left-color:var(--teal)}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;margin-top:6px;background:var(--line)}
+.dot.validé{background:var(--teal)}.dot.corrigé,.dot.ajouté{background:var(--blue)}.dot.alerte{background:var(--amber)}
+#card{padding:22px 26px 40px}
+.crumb{font-size:13px;color:var(--mute)}
+#lib{font-size:26px;line-height:1.15;font-weight:700;margin:6px 0 14px;text-wrap:balance}
+.answer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;border-radius:12px;background:var(--teal-bg);margin-bottom:14px}
+.answer.none{background:var(--panel)}.answer.avis{background:var(--amber-bg)}
+.answer b{font-size:24px;line-height:1.1}
+.answer small{color:var(--mute);font-size:13px;flex-basis:100%}
+.mol{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:3px 10px;background:var(--bg);font-size:14px;border:1px solid var(--line)}
+.mol em{font-style:normal;color:var(--mute);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.cell{border:1px solid var(--line);border-radius:10px;padding:10px 12px;white-space:pre-line;font-size:15px}
+.cell label{display:block;font-size:12.5px;color:var(--mute);margin-bottom:2px}
+.box{border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:15px}
+.allergy{background:var(--coral-bg);border-left:4px solid var(--coral)}
+.allergy b{color:var(--coral)}
+.note{background:var(--amber-bg);border-left:4px solid var(--amber)}
+.flags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.flag{font-size:13px;border-radius:6px;padding:2px 8px;background:var(--amber-bg);color:var(--amber)}
+.status{font-size:13px;border-radius:6px;padding:2px 8px;background:var(--panel)}
+.status.validé{background:var(--teal-bg);color:var(--teal)}.status.corrigé,.status.ajouté{background:var(--blue-bg);color:var(--blue)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.btn.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.warn{color:var(--coral);border-color:var(--coral)}
+.btn:focus-visible,.chip:focus-visible,.row:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px;opacity:.8}
+form.edit{display:none;border-top:1px solid var(--line);padding-top:14px}
+form.edit.open{display:grid;gap:10px}
+form.edit label{font-size:13px;color:var(--mute);display:grid;gap:3px}
+form.edit input,form.edit textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px;background:var(--bg)}
+form.edit textarea{min-height:64px;resize:vertical}
+.hist{font-size:13px;color:var(--mute)}
+#viewer{background:var(--panel);display:flex;flex-direction:column}
+.vbar{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:14px;position:sticky;top:0;background:var(--panel);z-index:2}
+.vbar .btn{min-height:36px;padding:0 10px}
+#pagewrap{position:relative;margin:12px auto;width:calc(100% - 24px);max-width:900px}
+#textwrap{margin:12px auto;width:calc(100% - 24px);max-width:900px;background:#fff;box-shadow:0 1px 6px rgb(0 0 0/.18);padding:8px 0;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:#222}
+#textwrap .l{display:flex;gap:10px;padding:0 10px;white-space:pre-wrap}
+#textwrap .l i{flex:0 0 3.5em;color:#999;font-style:normal;text-align:right;user-select:none}
+#textwrap .l.pred{background:rgb(15 127 115/.15);box-shadow:inset 4px 0 #0f7f73;font-weight:600}
+#pagewrap img{width:100%;display:block;box-shadow:0 1px 6px rgb(0 0 0/.18);background:#fff}
+#hl{position:absolute;border:3px solid var(--coral);background:rgb(255 200 60/.22);border-radius:4px;pointer-events:none;transition:all .25s}
+.empty{padding:40px;color:var(--mute)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+#exportbox{display:none;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+#exportbox textarea{width:100%;height:140px;font:12px ui-monospace,monospace}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr);height:auto}#tree{max-height:40vh}#viewer{min-height:70vh}}
+@media(prefers-reduced-motion:reduce){#hl{transition:none}}
+nav.onglets{display:flex;gap:4px}
+nav.onglets a{padding:6px 14px;border-radius:8px;text-decoration:none;color:var(--mute);font-weight:600}
+nav.onglets a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav.onglets a:hover:not([aria-current]){background:var(--panel)}
+</style>
+</head>
+<body>
+<header>
+  <nav class="onglets" aria-label="Onglets"><a href="index.html" aria-current="page">Arbre</a><a href="resultats.html">Résultats</a><a href="inference.html">Inférence</a></nav>
+  <div class="prog"><span id="progtxt">Chargement…</span><div class="bar" id="bar"></div></div>
+  <div class="filters" role="group" aria-label="Filtre">
+    <button class="chip" data-f="tous" aria-pressed="true">Tous</button>
+    <button class="chip" data-f="arevoir" aria-pressed="false">À revoir</button>
+    <button class="chip" data-f="alertes" aria-pressed="false">Alertes</button>
+    <button class="chip" data-f="faits" aria-pressed="false">Validés ou corrigés</button>
+  </div>
+  <input id="q" type="search" placeholder="Chercher un acte, un sigle…" aria-label="Chercher">
+  <button class="chip" id="exp" hidden>Exporter mes corrections</button>
+</header>
+<div id="exportbox"><p>Mode hors ligne : vos corrections sont gardées dans ce navigateur. Copiez ce JSON dans <code>donnees/corrections.json</code> (fusion avec l'existant).</p><textarea id="exptxt" readonly></textarea><button class="btn" id="copy">Copier</button></div>
+<main>
+  <nav id="tree" aria-label="Arbre des recommandations"></nav>
+  <section id="card" aria-live="polite"><p class="empty">Choisissez un acte dans l'arbre.</p></section>
+  <section id="viewer">
+    <div class="vbar"><button class="btn" id="pprev" aria-label="Page précédente">‹</button><span id="pinfo">Page</span><button class="btn" id="pnext" aria-label="Page suivante">›</button><span style="flex:1"></span><button class="btn" id="zoom">Zoom</button></div>
+    <div id="pagewrap"><img id="pimg" alt="Page source du PDF"><div id="hl" hidden></div></div>
+    <div id="textwrap" class="texte" hidden></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script>
+{
+const PAS="Pas d'antibioprophylaxie", AVIS="Antibioprophylaxie individualisée (avis spécialisé)";
+const CANON=[PAS,"Céfazoline","Amoxicilline/Clavulanate","Céfoxitine","Céfuroxime","Clindamycine","Clindamycine + Gentamicine","Vancomycine","Vancomycine + Ceftazidime","Amoxicilline","Céfazoline + Métronidazole","Ertapénème","Métronidazole","Pipéracilline/Tazobactam","Fosfomycine-trométamol","Triméthoprime/Sulfaméthoxazole","Ciprofloxacine",AVIS];
+const ROLES={premiere_intention:"1re intention",alternative:"alternative",association:"association",au_choix:"au choix",per_os_veille:"per os la veille"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+let arbre=null, actes=[], idx=-1, filtre="tous", q="", serveur=false, zoom=false, pageCourante=null;
+const LS="revue-sfar-corrections";
+function local(){try{return JSON.parse(localStorage.getItem(LS))||{actes:{}}}catch(e){return{actes:{}}}}
+function setLocal(c){try{localStorage.setItem(LS,JSON.stringify(c))}catch(e){}}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800)}
+
+async function charger(){
+  try{const r=await fetch("api/arbre",{cache:"no-store"});if(!r.ok)throw 0;arbre=await r.json();serveur=true}
+  catch(e){const r=await fetch("arbre_sfar.json");arbre=await r.json();serveur=false;$("#exp").hidden=false;appliquerLocal()}
+  aplatir();rendreArbre();progres();
+  const h=location.hash.slice(1);const i=actes.findIndex(a=>a.id===h);ouvrir(i>=0?i:0);
+}
+function appliquerLocal(){
+  const c=local();
+  for(const p of arbre.parties)for(const t of p.tableaux)for(const s of t.sections)for(const a of s.actes){
+    const k=c.actes[a.id];if(!k)continue;Object.assign(a,k.modifs||{});a.statut=k.statut;a.revue={auteur:k.auteur,date:k.date,commentaire:k.commentaire};
+  }
+}
+function aplatir(){
+  actes=[];
+  for(const p of arbre.parties)for(const t of p.tableaux)for(const s of t.sections)for(const a of s.actes){a._p=p;a._t=t;a._s=s;actes.push(a)}
+}
+function visible(a){
+  if(q){const h=(a.libelle+" "+a.reponse_canonique+" "+a._s.titre+" "+a._t.titre+" "+(a.synonymes||[]).join(" ")).toLowerCase();if(!q.split(/\s+/).every(w=>h.includes(w)))return false}
+  const fait=a.statut==="validé"||a.statut==="corrigé"||a.statut==="ajouté";
+  if(filtre==="arevoir")return !fait;
+  if(filtre==="alertes")return !fait&&(a.alertes||[]).length>0;
+  if(filtre==="faits")return fait;
+  return true;
+}
+function classeDot(a){if(a.statut&&a.statut!=="auto")return a.statut;return (a.alertes||[]).length?"alerte":""}
+function rendreArbre(){
+  const html=arbre.parties.map(p=>{
+    const tabs=p.tableaux.map(t=>{
+      const secs=t.sections.map(s=>{
+        const rows=s.actes.filter(visible).map(a=>`<div class="row${actes[idx]===a?" on":""}" tabindex="0" data-id="${esc(a.id)}"><span class="dot ${esc(classeDot(a))}"></span><span>${esc(a.libelle)}</span></div>`).join("");
+        return rows?`<div class="sec">${esc(s.titre)}</div>${rows}`:"";
+      }).join("");
+      return secs?`<details open><summary>${esc(t.titre)}</summary>${secs}</details>`:"";
+    }).join("");
+    const n=p.tableaux.flatMap(t=>t.sections.flatMap(s=>s.actes)).length, ok=p.tableaux.flatMap(t=>t.sections.flatMap(s=>s.actes)).filter(a=>a.statut&&a.statut!=="auto").length;
+    const ouvert=q||filtre!=="tous"||(actes[idx]&&actes[idx]._p===p);
+    return tabs?`<details ${ouvert?"open":""}><summary>${esc(p.id)} · ${esc(p.titre)} <span style="color:var(--mute);font-weight:400">${ok}/${n}</span></summary>${tabs}</details>`:"";
+  }).join("");
+  $("#tree").innerHTML=html||'<p class="empty">Aucun acte pour ce filtre.</p>';
+}
+function progres(){
+  const n=actes.length,c={};for(const a of actes){const s=a.statut||"auto";c[s]=(c[s]||0)+1}
+  const v=c["validé"]||0,k=(c["corrigé"]||0)+(c["ajouté"]||0);
+  $("#progtxt").textContent=`${v} validés · ${k} corrigés · ${n-v-k} à revoir / ${n}`;
+  $("#bar").innerHTML=`<i style="width:${v/n*100}%;background:var(--teal)"></i><i style="width:${k/n*100}%;background:var(--blue)"></i>`;
+}
+function classeReponse(r){return r===PAS?"none":r===AVIS?"avis":""}
+function ouvrir(i){
+  if(i<0||i>=actes.length)return;idx=i;const a=actes[i];
+  history.replaceState(null,"","#"+a.id);
+  if(!document.querySelector(`.row[data-id="${CSS.escape(a.id)}"]`))rendreArbre();
+  document.querySelectorAll(".row.on").forEach(e=>e.classList.remove("on"));
+  const r=document.querySelector(`.row[data-id="${CSS.escape(a.id)}"]`);
+  if(r){for(let d=r.closest("details");d;d=d.parentElement.closest("details"))d.open=true;r.classList.add("on");r.scrollIntoView({block:"nearest"})}
+  const al=a.allergie||{};
+  const mols=(a.molecules||[]).map(m=>`<span class="mol">${esc(m.nom)} <em>${esc(ROLES[m.role]||m.role)}</em></span>`).join("");
+  const cond=(al.conditions||[]).map(c=>`<div>Si ${esc(c.si)} : <b>${esc(c.reponse_canonique)}</b></div>`).join("");
+  const rev=a.revue&&(a.revue.auteur||a.revue.commentaire)?`<p class="hist">Revue : ${esc(a.revue.auteur||"")} ${esc(a.revue.date||"")}${a.revue.commentaire?" — "+esc(a.revue.commentaire):""}</p>`:"";
+  $("#card").innerHTML=`
+  <div class="crumb">${esc(a._p.id)} ${esc(a._p.titre)} › ${esc(a._t.titre)} › ${esc(a._s.titre)}</div>
+  <div id="lib">${esc(a.libelle)}</div>
+  <div class="answer ${classeReponse(a.reponse_canonique)}"><b>${esc(a.reponse_canonique||"— non reconnue —")}</b>${mols}<small>Réponse canonique · source ${esc(a.source?.page?"p. "+a.source.page:(a.source?.ligne?"texte l. "+a.source.ligne:"?"))} · id ${esc(a.id)}</small></div>
+  <div class="flags"><span class="status ${esc(a.statut||"auto")}">${esc(a.statut||"auto")}</span>${(a.alertes||[]).map(f=>`<span class="flag">${esc(f)}</span>`).join("")}</div>
+  <div class="grid">
+    <div class="cell"><label>Dose initiale</label>${esc(a.dose||"—")}</div>
+    <div class="cell"><label>Réinjection et durée</label>${esc(a.reinjection||"—")}</div>
+    <div class="cell"><label>Force de la recommandation</label>${esc(a.force||"—")}</div>
+  </div>
+  ${al.reponse_canonique&&al.origine!=="sans objet"?`<div class="box allergy"><b>Allergie aux bêtalactamines → ${esc(al.reponse_canonique)}</b> <span class="hist">(${esc(al.origine)})</span>${cond}<div class="hist" style="white-space:pre-line">${esc(al.texte)}</div></div>`:""}
+  ${(a.notes||[]).map(n=>`<div class="box note">${esc(n)}</div>`).join("")}
+  ${(a.renvois||[]).map(k=>{const n=(a.renvois_notes||{})[k]||(a._t.notes||{})[k];return n?`<div class="box note"><b>${esc(k)}</b> ${esc(n.texte)} <span class="hist">(note de renvoi, ${esc(n.page?"p. "+n.page:(n.ligne?"l. "+n.ligne:"?"))})</span></div>`:`<div class="box note"><b>${esc(k)}</b> <i>note introuvable</i></div>`}).join("")}
+  <details><summary class="hist">Texte brut de la cellule « Molécules »</summary><div class="cell" style="margin-top:6px">${esc(a.molecule_brute||"—")}</div></details>
+  ${rev}
+  <div class="actions">
+    <button class="btn ok" id="bval">Valider<kbd>V</kbd></button>
+    <button class="btn" id="bedit">Corriger<kbd>E</kbd></button>
+    <button class="btn warn" id="brej">Rejeter la ligne</button>
+    <span style="flex:1"></span>
+    <button class="btn" id="bprev" aria-label="Acte précédent">‹<kbd>K</kbd></button>
+    <button class="btn" id="bnext" aria-label="Acte suivant">›<kbd>J</kbd></button>
+  </div>
+  <form class="edit" id="fedit">
+    <label>Libellé de l'acte<input name="libelle" value="${esc(a.libelle)}"></label>
+    <label>Réponse canonique<input name="reponse_canonique" list="canon" value="${esc(a.reponse_canonique)}"></label>
+    <datalist id="canon">${CANON.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
+    <label>Dose initiale<input name="dose" value="${esc(a.dose)}"></label>
+    <label>Réinjection et durée<textarea name="reinjection">${esc(a.reinjection)}</textarea></label>
+    <label>Force<input name="force" value="${esc(a.force)}"></label>
+    <label>Réponse si allergie (laisser vide pour la règle du tableau)<input name="allergie_canonique" list="canon" value="${esc(a.allergie_canonique||"")}"></label>
+    <label>Synonymes et sigles (séparés par des virgules)<input name="synonymes" value="${esc((a.synonymes||[]).join(", "))}"></label>
+    <label>Commentaire<textarea name="commentaire"></textarea></label>
+    <div class="actions"><button class="btn ok" type="submit">Enregistrer la correction</button><button class="btn" type="button" id="bcancel">Annuler</button></div>
+  </form>`;
+  $("#bval").onclick=()=>enregistrer("validé",{});
+  $("#brej").onclick=()=>enregistrer("rejeté",{});
+  $("#bedit").onclick=()=>$("#fedit").classList.toggle("open");
+  $("#bcancel").onclick=()=>$("#fedit").classList.remove("open");
+  $("#bprev").onclick=()=>suivant(-1);$("#bnext").onclick=()=>suivant(1);
+  $("#fedit").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),m={};
+    for(const k of ["libelle","reponse_canonique","dose","reinjection","force","allergie_canonique"]){const v=f.get(k).trim();if(v!==String(a[k]??""))m[k]=v}
+    const syn=f.get("synonymes").split(",").map(s=>s.trim()).filter(Boolean);if(syn.join("|")!==(a.synonymes||[]).join("|"))m.synonymes=syn;
+    enregistrer("corrigé",m,f.get("commentaire").trim())};
+  montrerPage(a);
+}
+function montrerPage(a){
+  const p=a.source?.page;
+  $("#pagewrap").hidden=!p;$("#textwrap").hidden=!!p||!a.source?.ligne;
+  if(!p){ // référentiel V3.x : extrait de l'export texte
+    if(!a.source?.ligne)return;
+    const [debut,fin]=[(a.source.lignes||[a.source.ligne])[0],(a.source.lignes||[a.source.ligne,a.source.ligne])[1]??a.source.ligne];
+    $("#pinfo").textContent=`Texte, lignes ${debut}–${fin}`;pageCourante=null;
+    if(serveur)fetch(`api/texte?debut=${debut}&fin=${fin}&contexte=25`).then(r=>r.json()).then(r=>{
+      $("#textwrap").innerHTML=(r.lignes||[]).map(([n,t])=>`<div class="l ${n>=debut&&n<=fin?"pred":""}"${n===debut?' id="tl"':""}><i>${n}</i><span>${esc(t)}</span></div>`).join("")||`<div class="vide">${esc(r.erreur||"")}</div>`;
+      const l=$("#tl");if(l)l.scrollIntoView({block:"center"});});
+    return}
+  if(p!==pageCourante){$("#pimg").src=serveur?`api/page/${p}.png`:`pages/p-${p}.png`;pageCourante=p}
+  $("#pinfo").textContent=`Page ${p}`;
+  const hl=$("#hl"),b=a.source.bbox;
+  if(!b){hl.hidden=true;return}
+  // coordonnées PDF en points, page A4 595.2 × 841.92
+  hl.hidden=false;Object.assign(hl.style,{left:(b[0]/595.2*100)+"%",top:(b[1]/841.92*100)+"%",width:((b[2]-b[0])/595.2*100)+"%",height:((b[3]-b[1])/841.92*100)+"%"});
+  if(zoom)requestAnimationFrame(()=>hl.scrollIntoView({block:"center",behavior:"smooth"}));
+}
+async function enregistrer(statut,modifs,commentaire=""){
+  const a=actes[idx];const corr={statut,modifs,commentaire,auteur:"relecteur",date:new Date().toISOString().slice(0,10)};
+  if(serveur){
+    const r=await fetch(`api/acte/${encodeURIComponent(a.id)}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corr)});
+    if(!r.ok){toast("Échec de l'enregistrement");return}
+    arbre=await r.json();const id=a.id;aplatir();idx=actes.findIndex(x=>x.id===id);
+  }else{
+    const c=local();c.actes[a.id]=corr;setLocal(c);Object.assign(a,modifs);a.statut=statut;a.revue=corr;
+    if(statut==="rejeté"){a._s.actes=a._s.actes.filter(x=>x!==a);aplatir();idx=Math.min(idx,actes.length-1)}
+  }
+  rendreArbre();progres();toast(statut==="validé"?"Ligne validée":statut==="rejeté"?"Ligne rejetée":"Correction enregistrée");
+  if(statut==="corrigé")ouvrir(Math.max(idx,0));else suivant(statut==="rejeté"?0:1);
+}
+function suivant(d){
+  if(d===0){ouvrir(Math.max(idx,0));return}
+  for(let i=idx+d;i>=0&&i<actes.length;i+=d){if(visible(actes[i])){ouvrir(i);return}}
+}
+$("#tree").addEventListener("click",e=>{const r=e.target.closest(".row");if(r)ouvrir(actes.findIndex(a=>a.id===r.dataset.id))});
+$("#tree").addEventListener("keydown",e=>{const r=e.target.closest(".row");if(r&&e.key==="Enter")ouvrir(actes.findIndex(a=>a.id===r.dataset.id))});
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filtre=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));rendreArbre()});
+$("#q").oninput=e=>{q=e.target.value.toLowerCase().trim();rendreArbre()};
+$("#zoom").onclick=()=>{zoom=!zoom;$("#pagewrap").style.maxWidth=zoom?"1800px":"900px";$("#pagewrap").style.width=zoom?"200%":"calc(100% - 24px)";if(idx>=0)montrerPage(actes[idx])};
+const pages=()=>[...new Set(actes.map(a=>a.source?.page).filter(Boolean))].sort((x,y)=>x-y);
+$("#pprev").onclick=()=>{const ps=pages(),i=ps.indexOf(pageCourante);if(i>0){const j=actes.findIndex(a=>a.source?.page===ps[i-1]);ouvrir(j)}};
+$("#pnext").onclick=()=>{const ps=pages(),i=ps.indexOf(pageCourante);if(i<ps.length-1){const j=actes.findIndex(a=>a.source?.page===ps[i+1]);ouvrir(j)}};
+$("#exp").onclick=()=>{const b=$("#exportbox");b.style.display=b.style.display==="block"?"none":"block";$("#exptxt").value=JSON.stringify(local(),null,1)};
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText($("#exptxt").value);toast("Copié")}catch(e){$("#exptxt").select();toast("Sélectionné : Ctrl+C pour copier")}};
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input,textarea"))return;
+  if(e.key==="j"||e.key==="ArrowDown"){e.preventDefault();suivant(1)}
+  else if(e.key==="k"||e.key==="ArrowUp"){e.preventDefault();suivant(-1)}
+  else if(e.key==="v"){enregistrer("validé",{})}
+  else if(e.key==="e"){$("#fedit")?.classList.add("open");$("#fedit input")?.focus();e.preventDefault()}
+  else if(e.key==="/"){e.preventDefault();$("#q").focus()}
+});
+charger().catch(e=>{$("#card").innerHTML=`<p class="empty">Impossible de charger l'arbre : ${esc(e.message||e)}</p>`});
+}
+</script>
+</body>
+</html>
