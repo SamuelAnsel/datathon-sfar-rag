@@ -189,8 +189,12 @@ de lancer le bench.
 coupée) ; le benchmark complet en fait environ 350. Suivre la consommation
 dans la tuile *LLM usage*. Chaque appel est enregistré comme trace MLflow
 dans l'expérience `llm-gateway` du projet, **lisible par tous les membres**.
-`--paralleles` doit rester compatible avec le quota du projet (des HTTP 429
-sont relancés automatiquement, 3 essais).
+Le quota est en **tokens par minute pour toute l'équipe** (100 000 sur
+`qwen3.8-27b` au datathon), et une question V3.1 en consomme environ 5 000 à
+8 000, car le plan de l'arbre est envoyé à chaque formalisation. Sur un HTTP 429,
+le bench attend l'heure de remise à zéro indiquée par la passerelle et
+réessaie, jusqu'à 20 fois. Il ne marque donc plus la question en erreur. Avec
+`--paralleles` élevé, le bench passe surtout son temps à attendre.
 
 ## 1 bis. Hors plateforme : LLM local (`--fournisseur http`)
 

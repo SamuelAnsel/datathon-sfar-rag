@@ -95,6 +95,8 @@ class ClientLLM:
     temperature_raisonnement: float = 0.6
     budget_reflexion: float = 20.0  # secondes de réflexion avant conclusion forcée (0 = illimité)
     essais: int = 3
+    # HTTP 429 (quota de tokens de la passerelle LDH) : nombre d'attentes de la remise à zéro
+    attentes_quota: int = 20
     compteurs: dict = field(default_factory=lambda: {"appels": 0, "tokens_entree": 0, "tokens_sortie": 0})
     # paramètres refusés par le serveur (HTTP 400), retirés des appels suivants
     retraits: set = field(default_factory=set)
@@ -204,7 +206,7 @@ class ClientLLM:
 
         std, extra = _separer(corps)
         try:
-            rep = self._client.chat.completions.create(**std, extra_body=extra or None)
+            rep = self._avec_quota(lambda: self._client.chat.completions.create(**std, extra_body=extra or None))
         except openai.BadRequestError as e:
             raise _Erreur400(f"HTTP 400 (passerelle LDH, projet {self.projet}) : {_message(e)}") from e
         except openai.InternalServerError as e:  # après les relances du client openai
@@ -215,12 +217,28 @@ class ClientLLM:
             raise ErreurLLM(f"Passerelle LDH injoignable (projet {self.projet}) : {e}") from e
         return rep.model_dump()
 
+    def _avec_quota(self, appel):
+        """Relance l'appel après un HTTP 429 (quota de tokens par minute de la passerelle LDH),
+        en attendant l'heure de remise à zéro indiquée dans le message."""
+        import openai
+
+        for i in range(self.attentes_quota + 1):
+            try:
+                return appel()
+            except openai.RateLimitError as e:
+                if i == self.attentes_quota:
+                    raise
+                attente = attente_quota(_message(e), e.response.headers.get("retry-after") if e.response is not None else None)
+                print(f"[sfar-arbre] quota LDH atteint (429), attente {attente:.0f} s ({i + 1}/{self.attentes_quota})", file=sys.stderr)
+                time.sleep(attente)
+        raise AssertionError("inatteignable")
+
     def _flux_ldh(self, corps: dict):
         import openai
 
         std, extra = _separer({**corps, "stream": True, "stream_options": {"include_usage": True}})
         try:
-            flux = self._client.chat.completions.create(**std, extra_body=extra or None)
+            flux = self._avec_quota(lambda: self._client.chat.completions.create(**std, extra_body=extra or None))
         except openai.BadRequestError as e:
             raise _Erreur400(f"HTTP 400 (passerelle LDH, projet {self.projet}) : {_message(e)}") from e
         except openai.InternalServerError as e:  # après les relances du client openai
@@ -492,6 +510,23 @@ def _separer(corps: dict) -> tuple[dict, dict]:
     std = {k: v for k, v in corps.items() if k in _PARAMS_OPENAI}
     extra = {k: v for k, v in corps.items() if k not in _PARAMS_OPENAI}
     return std, extra
+
+
+def attente_quota(message: str, retry_after: str | None = None, maintenant: float | None = None) -> float:
+    """Secondes à attendre après un 429 : « Limit resets at: 2026-11-26 16:41:04 UTC » (LiteLLM),
+    sinon l'en-tête Retry-After, sinon 30 s ; bornées à [3, 120] s, avec 2 s de marge."""
+    import datetime as dt
+
+    maintenant = time.time() if maintenant is None else maintenant
+    m = re.search(r"resets at:?\s*(\d{4}-\d\d-\d\d[ T]\d\d:\d\d:\d\d)", message or "")
+    if m:
+        t = dt.datetime.fromisoformat(m.group(1).replace(" ", "T")).replace(tzinfo=dt.timezone.utc).timestamp()
+        s = t - maintenant + 2
+    elif retry_after and retry_after.replace(".", "", 1).isdigit():
+        s = float(retry_after)
+    else:
+        s = 30.0
+    return min(max(s, 3.0), 120.0)
 
 
 def _message(e) -> str:

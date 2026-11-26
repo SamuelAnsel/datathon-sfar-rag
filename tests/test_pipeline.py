@@ -396,3 +396,63 @@ def test_benchmark_v31():
     arbre = json.loads((V31 / "arbre_sfar.json").read_text(encoding="utf-8"))
     ids = {a["id"] for p in arbre["parties"] for t in p["tableaux"] for s in t["sections"] for a in s["actes"]}
     assert len(v) >= 150 and all(i in ids for e in v.values() for i in e["actes"])
+
+
+class ServeurQuota(BaseHTTPRequestHandler):
+    """Répond 429 (quota LiteLLM) aux deux premiers appels, puis normalement."""
+
+    n = 0
+
+    def do_POST(self):  # noqa: N802
+        self.rfile.read(int(self.headers["Content-Length"]))
+        ServeurQuota.n += 1
+        if ServeurQuota.n <= 2:
+            code, obj = 429, {"error": {"message": "Rate limit exceeded for model_per_team. Limit type: tokens. Limit resets at: 2000-01-01 00:00:00 UTC"}}
+        else:
+            code, obj = 200, {"choices": [{"message": {"content": '{"ok": true}'}, "finish_reason": "stop"}], "usage": {}}
+        data = json.dumps(obj).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def log_message(self, *a):
+        pass
+
+
+def test_attente_quota():
+    from sfar_arbre.llm import attente_quota
+
+    msg = "Rate limit exceeded ... Limit resets at: 2026-11-26 16:41:04 UTC"
+    import datetime as dt
+
+    t = dt.datetime(2026, 11, 26, 16, 40, 34, tzinfo=dt.timezone.utc).timestamp()
+    assert attente_quota(msg, maintenant=t) == 32  # 30 s + 2 s de marge
+    assert attente_quota(msg, maintenant=t + 3600) == 3  # déjà passé : minimum
+    assert attente_quota("autre", "7") == 7
+    assert attente_quota("autre") == 30
+
+
+def test_ldh_429_attend_le_quota(monkeypatch):
+    openai = pytest.importorskip("openai")
+    import sys
+    import types
+
+    from sfar_arbre import llm as module_llm
+
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), ServeurQuota)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    attentes = []
+    monkeypatch.setattr(module_llm.time, "sleep", lambda s: attentes.append(s))
+    try:
+        m = types.ModuleType("ldh_llm")
+        m.projects, m.models = (lambda: ["p"]), (lambda p: ["qwen"])
+        # max_retries=0 : seules les attentes de sfar-arbre sont testées
+        m.client = lambda p: openai.OpenAI(base_url=f"http://127.0.0.1:{srv.server_port}/v1", api_key="k", max_retries=0)
+        monkeypatch.setitem(sys.modules, "ldh_llm", m)
+        llm = ClientLLM(fournisseur="ldh", essais=1)
+        assert llm.json([{"role": "user", "content": "x"}], {"type": "object", "properties": {"ok": {"type": "boolean"}}})["ok"] is True
+        assert attentes == [3.0, 3.0]
+    finally:
+        srv.shutdown()
