@@ -119,9 +119,15 @@ function ouvrir(i) {
     <h2>${esc(d.question)}</h2>${opts}
     <div class="duo"><div class="${etat(d) === "ok" ? "ok" : "ko"}"><label>Réponse du pipeline</label><b>${esc(d.reponse || "—")}</b>
       <div class="small">${d.officiel ? "correct (officiel)" : "faux (officiel)"}${d.type === "open" ? (d.strict ? " · strict ✓" : " · strict ✗") : ""}</div></div>
-      <div><label>Réponse attendue</label><b>${esc(d.attendu)}</b></div></div>
+      <div><label>Réponse attendue</label><b>${esc(d.attendu)}</b>
+        ${d.reference ? `<div class="small">${esc(d.reference)}</div>` : ""}
+        ${d.evolution && d.evolution !== "unchanged" ? `<div class="small mute">évolution depuis la V2.0 : ${esc(d.evolution)}</div>` : ""}</div></div>
     ${d.erreur ? `<div class="alerte err">${esc(d.erreur)}</div>` : ""}
     ${msg}
+    ${(d.citations || []).length ? `<h3>Citations du référentiel (benchmark)</h3>${d.citations.map(c => `<div class="fiche">
+      <div class="small mute">p. ${esc(c.page ?? "?")}${c.page_imprimee ? ` (imprimée ${esc(c.page_imprimee)})` : ""} · ${esc((c.section || []).join(" › "))}${c.role ? ` · ${esc(c.role)}` : ""}</div>
+      ${c.ligne_tableau ? `<b>${esc(c.ligne_tableau)}</b>` : ""}${c.lecture ? `<div class="small">${esc(c.lecture)}</div>` : ""}
+      ${c.citation ? `<pre class="small" style="white-space:pre-wrap;overflow-x:auto">${esc(c.citation)}</pre>` : ""}</div>`).join("")}` : ""}
     <h3>Source de la prédiction</h3>${fichesPred}
     <h3>Source de vérité</h3>
     <div class="verbar">${statutV}

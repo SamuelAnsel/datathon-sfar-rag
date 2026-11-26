@@ -1,5 +1,11 @@
 """Benchmark local : 171 questions SFAR, pipeline LLM -> arbre -> LLM.
 
+Deux jeux de questions : ``donnees/benchmark.json`` (réponses V2.0) et
+``donnees-v3.1/benchmark.json`` (réponses et citations V3.1, voir
+``benchmark_enrichi``). En V3.1, les 11 questions où la bonne conduite est de
+demander une précision (``comportement = "precision"``) n'ont pas de réponse
+unique : elles sont exclues de la notation.
+
 Règles de notation reprises à l'identique du dépôt ``llm_benchmark``
 (``OpenScorer`` / ``QCMScorer``) :
 
@@ -29,7 +35,7 @@ from pathlib import Path
 from sfar_arbre.llm import ClientLLM
 from sfar_arbre.pipeline import Pipeline
 
-BASELINES = {"GPT-4o sans document (dépôt llm_benchmark)": 0.71}
+BASELINES = {"GPT-4o sans document (dépôt llm_benchmark, réponses V2.0)": 0.71}
 
 
 # ----------------------------------------------------------------------------- notation
@@ -53,9 +59,18 @@ def noter(q: dict, reponse: str) -> dict:
     return {"officiel": ok, "strict": na == ne}
 
 
+def notable(q: dict) -> bool:
+    """Question à réponse unique (exclut les questions V3.1 « demander une précision »)."""
+    return q.get("comportement", "reponse") == "reponse" and bool(q.get("réponse"))
+
+
+def pages_attendues(q: dict) -> list[int]:
+    return sorted({s["page"] for s in q.get("sources") or [] if s.get("page")})
+
+
 # ----------------------------------------------------------------------------- exécution
 def charger_questions(chemin: Path, ids: list[str] | None = None, type_: str | None = None, limite: int | None = None) -> list[dict]:
-    qs = json.loads(chemin.read_text(encoding="utf-8"))["questions"]
+    qs = [q for q in json.loads(chemin.read_text(encoding="utf-8"))["questions"] if notable(q)]
     if ids:
         voulu = set(ids)
         qs = [q for q in qs if q["id"] in voulu]
@@ -67,6 +82,8 @@ def charger_questions(chemin: Path, ids: list[str] | None = None, type_: str | N
 def _traiter(pipeline: Pipeline, q: dict) -> dict:
     t0 = time.perf_counter()
     ligne = {"id": q["id"], "type": q["type"], "titre": q.get("titre", ""), "question": q["question"], "attendu": q["réponse"], "options": q.get("choices")}
+    if q.get("reference"):
+        ligne.update(reference=q["reference"], pages_attendues=pages_attendues(q), evolution=q.get("evolution"))
     try:
         r = pipeline.repondre(q["question"], q.get("choices"))
         ligne.update(reponse=r.reponse, texte=r.texte, sources=r.sources, trace=r.trace, erreur=None)
@@ -248,7 +265,8 @@ def rapport(lignes: list[dict], res: dict) -> str:
         for d in fautes:
             src = d.get("erreur") or " ; ".join(d.get("sources", []))
             cell = lambda x: str(x).replace("|", "/").replace("\n", " ")  # noqa: E731
-            out.append(f"| {d['id']} | {cell(d['question'])[:140]} | {cell(d['attendu'])} | {cell(d['reponse'])} | {cell(src)[:200]} |")
+            pages = f" (p. {', '.join(map(str, d['pages_attendues']))})" if d.get("pages_attendues") else ""
+            out.append(f"| {d['id']} | {cell(d['question'])[:140]} | {cell(d['attendu'])}{pages} | {cell(d['reponse'])} | {cell(src)[:200]} |")
     return "\n".join(out) + "\n"
 
 

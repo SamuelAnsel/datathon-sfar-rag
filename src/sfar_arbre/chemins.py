@@ -3,8 +3,9 @@
 Deux jeux de données :
 
 - ``donnees-v3.1/`` (défaut) : référentiel V3.1, arbre extrait de l'export texte
-  ``RFE-antibioprophylaxie-V3.1.txt`` (Champs 2 adultes et 3 pédiatrie) ;
-- ``donnees/`` : référentiel V2.0 (PDF), et le benchmark de 171 questions.
+  ``RFE-antibioprophylaxie-V3.1.txt`` (Champs 2 adultes et 3 pédiatrie), et le
+  benchmark V3.1 (171 questions, réponses et citations revues) ;
+- ``donnees/`` : référentiel V2.0 (PDF), et le benchmark historique (réponses V2.0).
 """
 
 from __future__ import annotations

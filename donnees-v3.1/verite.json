@@ -1,0 +1,1430 @@
+{
+ "version": 1,
+ "questions": {
+  "Q01": {
+   "actes": [
+    "p7-0e9af2"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q02": {
+   "actes": [
+    "p7-9f8d9e",
+    "p7-7feea9"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q03": {
+   "actes": [
+    "p7-0e9af2"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q05": {
+   "actes": [
+    "p7-2b2684",
+    "p7-8a8451",
+    "e6-ffbefe",
+    "e6-20a5f0"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q06": {
+   "actes": [
+    "p7-ac1675",
+    "p7-e4ca19",
+    "p7-8d415f"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q07": {
+   "actes": [
+    "p7-285e6b",
+    "e1-e2b5bf",
+    "e6-e2b5bf"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q08": {
+   "actes": [
+    "p7-0a1599",
+    "e6-835552"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q09": {
+   "actes": [
+    "p7-40e775"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q10": {
+   "actes": [
+    "p7-272174"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q11": {
+   "actes": [
+    "p7-5b9320"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q12": {
+   "actes": [
+    "e6-ffbefe",
+    "e6-20a5f0"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q13": {
+   "actes": [
+    "p7-a9b60c",
+    "p7-6e1f39",
+    "p7-3d8f53",
+    "p7-d8648e",
+    "e6-46cdb9"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q14": {
+   "actes": [
+    "p7-0a1599",
+    "e6-835552"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q15": {
+   "actes": [
+    "p7-c3ab04"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q16": {
+   "actes": [
+    "p8-b517fd",
+    "e7-bc780a",
+    "p7-ac1675"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q18": {
+   "actes": [
+    "p1-92618e",
+    "e1-56e309"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q19": {
+   "actes": [
+    "p1-2e460d",
+    "e1-93d886"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q20": {
+   "actes": [
+    "p1-dfd491",
+    "e1-0d1632",
+    "e9-990d88"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q21": {
+   "actes": [
+    "p1-a9b17c",
+    "e1-fed088",
+    "e1-613c68",
+    "e9-0ffed8"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q23": {
+   "actes": [
+    "p1-eb9e11",
+    "e1-eb9e11"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q24": {
+   "actes": [
+    "p1-eb9e11",
+    "e1-eb9e11"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q25": {
+   "actes": [
+    "p1-f86f21",
+    "e1-f86f21"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q26": {
+   "actes": [
+    "p1-4dfafa"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q27": {
+   "actes": [
+    "p1-92618e"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q28": {
+   "actes": [
+    "p1-99ed95",
+    "e1-99ed95"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q29": {
+   "actes": [
+    "p2-c4642e",
+    "e2-5ed926"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q30": {
+   "actes": [
+    "p2-8850a4",
+    "e2-a03a5c"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q31": {
+   "actes": [
+    "p2-f895a4"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q32": {
+   "actes": [
+    "p2-107f9e"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q33": {
+   "actes": [
+    "p2-e50411",
+    "e2-d748f2"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q34": {
+   "actes": [
+    "p2-4ca87c",
+    "p4-45956e",
+    "e2-ff3447",
+    "e4-ab2b15"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q35": {
+   "actes": [
+    "p2-d8e19d",
+    "p4-f4a38e",
+    "e2-8b3f34",
+    "p2-4ca87c",
+    "p4-45956e",
+    "e2-ff3447",
+    "e4-ab2b15"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q36": {
+   "actes": [
+    "p2-ae267f",
+    "e2-ae267f"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q37": {
+   "actes": [
+    "p2-ae267f",
+    "e2-ae267f"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q38": {
+   "actes": [
+    "p2-46ec66"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q40": {
+   "actes": [
+    "p2-01497d",
+    "e2-2b1ca0"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q41": {
+   "actes": [
+    "p4-3cbd81",
+    "p5-d9ff62",
+    "p6-bd40f7",
+    "e3-b18ae2",
+    "e7-04948c"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q42": {
+   "actes": [
+    "p2-fa08b2",
+    "p5-902272",
+    "e2-925e18",
+    "e5-ad5d9e"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q43": {
+   "actes": [
+    "p2-5b6832"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q44": {
+   "actes": [
+    "p3-f56814",
+    "e3-afcd5e"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q45": {
+   "actes": [
+    "p3-4346ce"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q46": {
+   "actes": [
+    "p3-29513d",
+    "e3-134133"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q47": {
+   "actes": [
+    "p3-78be8e"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q48": {
+   "actes": [
+    "p2-e728c1",
+    "p3-0ab279",
+    "p3-c7c9dd",
+    "p3-23eb9d",
+    "e3-57ca50",
+    "e3-f89b02"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q49": {
+   "actes": [
+    "p3-c7c9dd",
+    "e3-7f7ede"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q50": {
+   "actes": [
+    "p3-799215"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q51": {
+   "actes": [
+    "p3-23eb9d"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q52": {
+   "actes": [
+    "p4-a9e839",
+    "e4-e884d4",
+    "e3-57ca50"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q53": {
+   "actes": [
+    "p4-3cbd81",
+    "e3-45ef34",
+    "e4-619dbc"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q54": {
+   "actes": [
+    "p4-c88cdb",
+    "e4-9b8c5d"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q55": {
+   "actes": [
+    "p5-960cde"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q56": {
+   "actes": [
+    "p5-e07719",
+    "p6-990932"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q57": {
+   "actes": [
+    "p5-d591e0",
+    "p6-f93c0a"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q58": {
+   "actes": [
+    "p5-4a3aa1",
+    "p2-06b252",
+    "e2-283d10",
+    "e5-283d10",
+    "e2-f5fd23"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q59": {
+   "actes": [
+    "p5-bf1f4e"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q60": {
+   "actes": [
+    "p5-041c12"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q61": {
+   "actes": [
+    "p5-80b5f0",
+    "e2-c7253d",
+    "e5-c7253d",
+    "p2-5b6832",
+    "p5-0cc11a",
+    "p5-3b4793"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q62": {
+   "actes": [
+    "p5-8f27e1",
+    "e2-1d8de2",
+    "e5-1d8de2"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q64": {
+   "actes": [
+    "p5-ef59e9"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q65": {
+   "actes": [
+    "p5-ce076c",
+    "p6-389a0c"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q66": {
+   "actes": [
+    "p6-aff59c"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q67": {
+   "actes": [
+    "p6-e7525e"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q68": {
+   "actes": [
+    "p6-7f7edc"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q69": {
+   "actes": [
+    "p6-1db279"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q70": {
+   "actes": [
+    "p6-cd1e10"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q71": {
+   "actes": [
+    "p6-dff957"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q72": {
+   "actes": [
+    "p6-34b2a8"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q74": {
+   "actes": [
+    "p6-35d24b"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q75": {
+   "actes": [
+    "p6-9135e4"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q76": {
+   "actes": [
+    "p6-31fa0a"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q77": {
+   "actes": [
+    "p6-8acb49"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q78": {
+   "actes": [
+    "p6-67e3c0"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q79": {
+   "actes": [
+    "p6-bbad46"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q80": {
+   "actes": [
+    "p6-0b7127"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q81": {
+   "actes": [
+    "p6-746dbd"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q82": {
+   "actes": [
+    "p6-fe9358"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q83": {
+   "actes": [
+    "p6-f590bd"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q84": {
+   "actes": [
+    "p6-af06ca"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q85": {
+   "actes": [
+    "p4-168669",
+    "p8-168669",
+    "e7-a5277a",
+    "e7-25fbe0"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q86": {
+   "actes": [
+    "p8-74abf7"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q87": {
+   "actes": [
+    "p8-2c1d8e"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q88": {
+   "actes": [
+    "p8-02ffc7",
+    "p8-0e3246",
+    "e7-b67ca2",
+    "e9-59cb2f"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q89": {
+   "actes": [
+    "p8-3698ec",
+    "e7-48a18d"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q91": {
+   "actes": [
+    "p8-192634",
+    "p8-9153d0",
+    "e7-9153d0",
+    "e7-192634",
+    "p8-5fb0bb",
+    "e7-5fb0bb"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q93": {
+   "actes": [
+    "p8-2c5e4e",
+    "e7-2c5e4e"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q94": {
+   "actes": [
+    "p8-219769",
+    "e7-91df4b"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q95": {
+   "actes": [
+    "p8-b517fd",
+    "e7-bc780a"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q96": {
+   "actes": [
+    "p8-511629",
+    "e7-327321"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q97": {
+   "actes": [
+    "p8-85c3d6",
+    "p8-42a44f",
+    "p8-643a23"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q99": {
+   "actes": [
+    "p8-6aeb28",
+    "p8-ce9001",
+    "e7-165290"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q100": {
+   "actes": [
+    "p8-97674a"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q101": {
+   "actes": [
+    "p8-86c590",
+    "e7-03183d"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q102": {
+   "actes": [
+    "p8-35ca43",
+    "e7-d685b4"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q103": {
+   "actes": [
+    "p8-8adf80"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q104": {
+   "actes": [
+    "p8-b9ba92"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q105": {
+   "actes": [
+    "p8-f7b47b",
+    "e7-cb9841"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q106": {
+   "actes": [
+    "p9-bf89c3"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q107": {
+   "actes": [
+    "p9-453b88"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q108": {
+   "actes": [
+    "p9-074010"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q109": {
+   "actes": [
+    "p9-11e646"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q110": {
+   "actes": [
+    "p9-eab33d",
+    "e8-64799a",
+    "e8-7eb488"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q111": {
+   "actes": [
+    "p9-25196a"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q112": {
+   "actes": [
+    "e8-c26550",
+    "p5-e34731",
+    "p5-520147",
+    "p9-502a0d",
+    "p9-abd1c2"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q113": {
+   "actes": [
+    "p9-315bd8",
+    "e8-8744c3"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q114": {
+   "actes": [
+    "p9-865daa",
+    "e8-65e18e"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q115": {
+   "actes": [
+    "p9-6753e4"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q116": {
+   "actes": [
+    "p9-01ca0b",
+    "e8-c26550"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q117": {
+   "actes": [
+    "p2-dbed8a",
+    "e2-dbed8a"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q118": {
+   "actes": [
+    "e2-397812"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q119": {
+   "actes": [
+    "p2-88cf35",
+    "e2-88cf35"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q120": {
+   "actes": [
+    "p2-aa6da1",
+    "e2-b1e849"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q121": {
+   "actes": [
+    "p2-283246",
+    "e2-283246"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q122": {
+   "actes": [
+    "p2-fd054c",
+    "e2-09bf30"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q123": {
+   "actes": [
+    "p2-7d81fd",
+    "e2-7d81fd",
+    "e2-7d81fd-2"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q124": {
+   "actes": [
+    "p2-154de3",
+    "e2-154de3",
+    "e2-154de3-2"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q125": {
+   "actes": [
+    "p5-6279c7",
+    "e2-ad9fc5",
+    "e5-ad9fc5"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q126": {
+   "actes": [
+    "p3-0de936"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q127": {
+   "actes": [
+    "p3-85ab48"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q128": {
+   "actes": [
+    "p3-c624f7"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q129": {
+   "actes": [
+    "p3-23eb9d",
+    "p3-d8b104"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q130": {
+   "actes": [
+    "e3-42842a"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q131": {
+   "actes": [
+    "p3-169d2d",
+    "e3-a24314"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q132": {
+   "actes": [
+    "p4-c13561",
+    "e4-ffd6f1"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q133": {
+   "actes": [
+    "p5-aa6deb"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q134": {
+   "actes": [
+    "p5-640560",
+    "p5-53e6d9"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q135": {
+   "actes": [
+    "p5-3e7448"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q136": {
+   "actes": [
+    "p5-460852"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q137": {
+   "actes": [
+    "p5-d9ff62"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q138": {
+   "actes": [
+    "p5-a8d1d1",
+    "e2-3686ff",
+    "e5-3686ff"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q139": {
+   "actes": [
+    "p7-0e9af2"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q140": {
+   "actes": [
+    "p7-56a14f",
+    "p7-b33585"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q141": {
+   "actes": [
+    "p7-0e9af2"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q142": {
+   "actes": [
+    "p7-2b2684",
+    "p7-8a8451"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q143": {
+   "actes": [
+    "p7-90702e",
+    "p7-7210e0",
+    "p7-5b9320"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q144": {
+   "actes": [
+    "p1-2e460d",
+    "p1-dfd491",
+    "e1-0d1632",
+    "e9-990d88",
+    "e1-613c68",
+    "e9-0ffed8",
+    "p1-668654",
+    "e1-93d886"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q145": {
+   "actes": [
+    "p7-285e6b",
+    "p2-60b804"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q146": {
+   "actes": [
+    "p2-c4642e",
+    "e2-5ed926",
+    "p2-4ca87c",
+    "p4-45956e",
+    "e2-ff3447",
+    "e4-ab2b15",
+    "p2-e50411"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q147": {
+   "actes": [
+    "p2-ae267f",
+    "e2-ae267f",
+    "p2-46ec66"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q148": {
+   "actes": [
+    "p2-d8e19d",
+    "p2-4ca87c",
+    "p4-45956e",
+    "p4-f4a38e",
+    "e2-8b3f34",
+    "e2-ff3447",
+    "e4-ab2b15"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q149": {
+   "actes": [
+    "p4-d400d4"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q150": {
+   "actes": [
+    "p3-0de936",
+    "p3-c7c9dd"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q151": {
+   "actes": [
+    "p5-d591e0"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q152": {
+   "actes": [
+    "p5-4a3aa1",
+    "p5-6279c7",
+    "p2-06b252",
+    "e2-283d10",
+    "e2-ad9fc5",
+    "e5-283d10",
+    "e5-ad9fc5"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q153": {
+   "actes": [
+    "p6-23a3dc"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q156": {
+   "actes": [
+    "p6-cd1e10",
+    "p6-3b0cab"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q157": {
+   "actes": [
+    "p8-74abf7"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q158": {
+   "actes": [
+    "p8-1e31dd",
+    "e9-2b6733",
+    "e7-c1b395"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q159": {
+   "actes": [
+    "p8-1dc455",
+    "e7-1dc455"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q160": {
+   "actes": [
+    "p9-074010"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q161": {
+   "actes": [
+    "p8-97674a",
+    "p8-86c590"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q162": {
+   "actes": [
+    "e6-ffbefe",
+    "e6-20a5f0"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q165": {
+   "actes": [
+    "p2-7d81fd",
+    "e2-7d81fd",
+    "e2-7d81fd-2",
+    "p2-154de3",
+    "e2-154de3",
+    "e2-154de3-2"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q168": {
+   "actes": [
+    "p3-85ab48",
+    "p3-c624f7"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q169": {
+   "actes": [
+    "e3-42842a"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q170": {
+   "actes": [
+    "p5-3e7448",
+    "p5-aa6deb"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  },
+  "Q171": {
+   "actes": [
+    "p2-fd054c",
+    "e2-09bf30",
+    "p5-6279c7",
+    "e2-ad9fc5",
+    "e5-ad9fc5"
+   ],
+   "statut": "proposé",
+   "origine": "citations du benchmark V3.1 (automatique)",
+   "commentaire": ""
+  }
+ },
+ "description": "Source de vérité par question : ligne(s) de l'arbre qui justifient la réponse attendue. statut = proposé (automatique, à vérifier) ou validé (relu)."
+}

@@ -16,8 +16,40 @@ nécessaire** pour démarrer.
 | `donnees/` | V2.0 (2024), Champ 2 | 430, relus | PDF, page par page |
 
 Choisir l'autre : `--donnees donnees` (ou `export SFAR_DONNEES=donnees`).
-Le **benchmark** (171 questions, `donnees/benchmark.json`) est inchangé et
-utilisé quel que soit l'arbre ; ses questions ont été écrites pour la V2.0.
+Chaque dossier a son **benchmark** (les mêmes 171 questions) :
+`donnees-v3.1/benchmark.json` a des réponses revues pour la V3.1 et les citations
+du PDF V3.1. `donnees/benchmark.json` garde les réponses V2.0 d'origine.
+
+### Benchmark V3.1
+
+Il est tiré du benchmark enrichi (`donnees-v3.1/benchmark_enrichi.jsonl`, schéma 2.0 :
+questions éventuellement reformulées, réponse de référence, citations exactes du PDF
+V3.1, évolution depuis la V2.0) par `sfar-arbre importer-benchmark` :
+
+- **160 questions notées** (129 ouvertes, 31 QCM). La réponse attendue (`réponse`) est
+  écrite dans le vocabulaire de l'arbre (« Amoxicilline/Clavulanate », « Pas
+  d'antibioprophylaxie »…). Elle diffère de la V2.0 pour Q20, Q28, Q37, Q42, Q58, Q131
+  (ouvertes) et Q158 (QCM B → A).
+- **11 questions « demander une précision »** (`comportement = "precision"` : âge,
+  geste ou contexte manquant). Elles n'ont pas de réponse unique et sont exclues de
+  la notation. Elles restent dans le fichier avec leur référence.
+- Champs ajoutés par question : `reference` (réponse courte) et
+  `reference_detaillee`, `reponse_v2`, `question_modifiee`, `evolution`
+  (`unchanged`, `editorial_only`, `clinically_changed`…), `population`, `categorie`,
+  `difficulte` et `sources` (page du PDF, section, ligne du tableau, lecture de la
+  cellule, citation exacte).
+- `verite.json` : 156 questions pré-remplies en **proposé**. Les lignes de l'arbre
+  sont retrouvées à partir des citations, dans l'export texte puis par ressemblance
+  du libellé. Une entrée déjà **validée** n'est jamais écrasée par une
+  réimportation.
+
+```bash
+sfar-arbre importer-benchmark donnees-v3.1/benchmark_enrichi.jsonl   # régénère benchmark.json + verite.json
+sfar-arbre bench --donnees donnees            # ancien benchmark (réponses V2.0) sur l'arbre V2.0
+```
+
+Le rapport et l'onglet **Résultats** affichent, pour chaque question, la
+référence V3.1 et les citations du PDF (pages).
 
 ## Principe
 
@@ -235,7 +267,7 @@ sfar-arbre demander "…" --trace      # affiche formalisation, candidats, déci
 ## 3. Benchmark
 
 ```bash
-sfar-arbre bench --paralleles 4                    # 171 questions -> resultats/<date>/
+sfar-arbre bench --paralleles 4                    # 160 questions V3.1 -> resultats/<date>/
 sfar-arbre bench --sortie resultats/qwen --paralleles 4
 sfar-arbre bench --ids Q15,Q16,Q139                # sous-ensemble
 sfar-arbre bench --type mcq --limite 10
@@ -307,12 +339,11 @@ j/k ; l'URL (`resultats.html#<benchmark>/<Qxx>`) se partage.
 Avec la V3.1, les lignes citées s'affichent dans l'export texte (numéros de
 ligne) au lieu des pages du PDF.
 
-La source de vérité est dans `verite.json` du dossier de données (fournie
-pour la V2.0 dans `donnees/verite.json` ; à constituer pour la V3.1, avec les
-mêmes boutons) (question → ligne(s) de
-l'arbre qui justifient la réponse attendue). 154 questions sont pré-remplies
-en statut **proposé** (lignes trouvées par le prototype hors ligne quand sa
-réponse était juste) : à confirmer avec **Valider**, remplacer par
+La source de vérité est dans `verite.json` du dossier de données (question →
+ligne(s) de l'arbre qui justifient la réponse attendue). En V2.0, 154 questions
+sont pré-remplies en statut **proposé** (lignes trouvées par le prototype hors
+ligne quand sa réponse était juste). En V3.1, 156 le sont à partir des
+citations du benchmark. À confirmer avec **Valider**, remplacer par
 **Prendre la prédiction comme vérité**, ou **Choisir les lignes…** (recherche
 dans l'arbre). Le score « source = vérité » de l'en-tête en découle.
 
@@ -337,12 +368,15 @@ donnees-v3.1/                            référentiel V3.1 (défaut)
   arbre_auto.json     extraction automatique (`extraire-texte`, ne pas éditer à la main)
   corrections.json    revues humaines (vide pour l'instant)
   arbre_sfar.json     arbre final = arbre_auto + corrections
+  benchmark_enrichi.jsonl  benchmark enrichi (source : réponses, citations V3.1, évolution)
+  benchmark.json      171 questions converties (160 notées), généré par `importer-benchmark`
+  verite.json         source de vérité proposée à partir des citations
   LISEZMOI.md         structure et nouveaux champs (champ, population, consignes, remarques…)
-donnees/                                 référentiel V2.0 et benchmark
+donnees/                                 référentiel V2.0 et benchmark historique
   RFE-antibioprophylaxie-SFAR-v2.0.pdf   référentiel source
   arbre_auto.json, corrections.json, arbre_sfar.json   idem, V2.0
   verite.json         source de vérité par question (lignes de l'arbre V2.0), proposée ou validée
-  benchmark.json      171 questions (138 ouvertes, 33 QCM), utilisées pour les deux arbres
+  benchmark.json      171 questions (138 ouvertes, 33 QCM), réponses V2.0
 ```
 
 Les ids d'acte (`p<page>-<empreinte du libellé>`) sont stables : une
@@ -374,6 +408,7 @@ src/sfar_arbre/
   pipeline.py     prompts + formalisation -> recherche -> décision -> réponse sourcée
   recherche.py    index des actes (BM25 + trigrammes, sigles)
   bench.py        exécution parallèle, reprise, notation, rapport
+  benchmark_enrichi.py  conversion du benchmark enrichi (JSONL) -> benchmark.json + verite.json (V3.1)
   cli.py          commande `sfar-arbre`
   arbre.py        fusion arbre_auto + corrections
   extraction.py   extraction des tableaux du PDF (pdfplumber, V2.0) + molécules et allergie

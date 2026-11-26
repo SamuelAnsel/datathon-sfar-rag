@@ -76,6 +76,10 @@ def lire_run(dossier: Path, nom: str, questions: dict) -> dict:
             d = json.loads(l)
             q = questions.get(d["id"], {})
             d.setdefault("options", q.get("choices"))
+            if q.get("reference"):
+                d.setdefault("reference", q["reference"])
+                d["citations"] = q.get("sources") or []
+                d.setdefault("evolution", q.get("evolution"))
             lignes.append(d)
     ordre = {k: i for i, k in enumerate(questions)}
     lignes.sort(key=lambda d: ordre.get(d["id"], 1e9))

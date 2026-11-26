@@ -235,6 +235,16 @@ def cmd_extraire_texte(a) -> int:
     return 0
 
 
+def cmd_importer_benchmark(a) -> int:
+    from sfar_arbre.benchmark_enrichi import convertir
+
+    d = Path(a.donnees or os.environ.get("SFAR_DONNEES") or "donnees-v3.1").resolve()
+    r = convertir(Path(a.fichier), d)
+    print(f"{d / 'benchmark.json'} : {r['questions']} questions, {r['notables']} notées, {r['precision']} « demander une précision »")
+    print(f"{d / 'verite.json'} : {r['verite_proposee']} sources de vérité proposées (à valider dans l'onglet Résultats)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="sfar-arbre", description="Arbre de décision SFAR antibioprophylaxie + LLM (LibreDataHub ou local)")
     sp = p.add_subparsers(dest="cmd", required=True)
@@ -258,7 +268,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--ids", help="sous-ensemble, ex. Q01,Q15,Q139")
     s.add_argument("--type", choices=["open", "mcq"])
     s.add_argument("--limite", type=int)
-    s.add_argument("--questions", help="autre fichier de questions (défaut : benchmark.json du dossier de données, sinon donnees/benchmark.json)")
+    s.add_argument("--questions", help="autre fichier de questions (défaut : benchmark.json du dossier de données, V3.1 ou V2.0)")
     _options_llm(s)
     _donnees(s)
     s.set_defaults(f=cmd_bench)
@@ -284,6 +294,11 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("texte", help="fichier .txt (copie du PDF, Champs 2 adultes et 3 pédiatrie)")
     _donnees(s)
     s.set_defaults(f=cmd_extraire_texte)
+
+    s = sp.add_parser("importer-benchmark", help="convertit le benchmark enrichi (JSONL, réponses et citations V3.1) en benchmark.json + verite.json")
+    s.add_argument("fichier", help="questions enrichies .jsonl (ex. donnees-v3.1/benchmark_enrichi.jsonl)")
+    _donnees(s)
+    s.set_defaults(f=cmd_importer_benchmark)
 
     a = p.parse_args(argv)
     return a.f(a) or 0

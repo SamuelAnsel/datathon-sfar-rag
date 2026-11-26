@@ -295,7 +295,7 @@ def test_v31_par_defaut_et_benchmark(monkeypatch):
     d = dossier_donnees()
     assert d == V31
     assert referentiel(d).name == "RFE-antibioprophylaxie-V3.1.txt"
-    assert fichier_benchmark(d) == DONNEES / "benchmark.json"  # le benchmark reste celui de donnees/
+    assert fichier_benchmark(d) == V31 / "benchmark.json"  # benchmark V3.1 (réponses et citations revues)
     assert referentiel(DONNEES).suffix == ".pdf"
 
 
@@ -374,3 +374,25 @@ def test_erreur_500_grammaire(fournisseur, monkeypatch):
         assert dernier["response_format"]["type"] == "json_schema"
     finally:
         srv.shutdown()
+
+
+def test_benchmark_v31():
+    from sfar_arbre.benchmark_enrichi import lire_jsonl, question
+
+    qs = json.loads((V31 / "benchmark.json").read_text(encoding="utf-8"))["questions"]
+    assert len(qs) == 171 and len({q["id"] for q in qs}) == 171
+    notees = charger_questions(V31 / "benchmark.json")
+    assert len(notees) == 160 and all(q["réponse"] for q in notees)
+    assert sum(1 for q in qs if q["comportement"] == "precision") == 11
+    par_id = {q["id"]: q for q in qs}
+    assert par_id["Q01"]["réponse"] == "Céfazoline" and par_id["Q01"]["sources"][0]["page"] == 73
+    assert par_id["Q158"]["réponse"] == "A" and par_id["Q158"]["choices"]  # réponse QCM changée en V3.1
+    assert par_id["Q20"]["réponse"] == "Céfazoline"  # DVE néonatale
+    assert all(q["sources"] for q in notees)
+    # le fichier converti correspond au JSONL enrichi versionné
+    xs = lire_jsonl(V31 / "benchmark_enrichi.jsonl")
+    assert [question(x) for x in xs] == qs
+    v = json.loads((V31 / "verite.json").read_text(encoding="utf-8"))["questions"]
+    arbre = json.loads((V31 / "arbre_sfar.json").read_text(encoding="utf-8"))
+    ids = {a["id"] for p in arbre["parties"] for t in p["tableaux"] for s in t["sections"] for a in s["actes"]}
+    assert len(v) >= 150 and all(i in ids for e in v.values() for i in e["actes"])
