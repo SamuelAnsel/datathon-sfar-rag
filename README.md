@@ -290,7 +290,7 @@ Inférence est donc lui aussi facturé au projet LDH choisi. Trois onglets :
 l'acte au centre, à droite la page du PDF (V2.0) ou l'extrait de l'export
 texte (V3.1) avec la ligne surlignée. Pour chaque
 acte : **Valider**, **Corriger** (édition des champs) ou **Rejeter**. Chaque
-action est enregistrée dans `donnees/corrections.json` et `arbre_sfar.json`
+action est enregistrée dans `corrections.json` (dossier de données) et `arbre_sfar.json`
 est reconstruit aussitôt : le pipeline utilise l'arbre corrigé dès la
 question suivante.
 

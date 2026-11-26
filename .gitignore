@@ -1,4 +1,22 @@
+# Résultats de benchmark (sfar-arbre bench, défaut resultats/<date>)
+resultats/
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
 .venv/
+venv/
+
+# Secrets et environnement local
 .env
+.env.*
+
+# Éditeurs / système
+.vscode/
+.idea/
+.DS_Store
+.ipynb_checkpoints/

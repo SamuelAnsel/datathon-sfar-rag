@@ -211,7 +211,7 @@ def enregistrer_revue(dossier: Path, id_acte: str, revue: dict) -> dict:
 
 
 class Gestionnaire(BaseHTTPRequestHandler):
-    dossier: Path = Path("donnees")
+    dossier: Path = Path("donnees-v3.1")
     resultats: Path = Path("resultats")
     inference: Inference | None = None
 

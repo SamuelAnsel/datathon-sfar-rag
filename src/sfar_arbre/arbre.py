@@ -270,5 +270,7 @@ def construire(dossier: str | Path) -> dict:
 
 
 if __name__ == "__main__":
-    a = construire(sys.argv[1] if len(sys.argv) > 1 else "donnees")
+    from sfar_arbre.chemins import dossier_donnees
+
+    a = construire(dossier_donnees(sys.argv[1] if len(sys.argv) > 1 else None))
     print(json.dumps(a["meta"]["stats"], ensure_ascii=False))
