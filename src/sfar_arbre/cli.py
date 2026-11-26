@@ -71,6 +71,13 @@ def _options_llm(p: argparse.ArgumentParser) -> None:
         "(si le modèle refuse un format, le client passe automatiquement au suivant)",
     )
     p.add_argument("-k", type=int, default=6, help="lignes candidates par requête (défaut 6)")
+    p.add_argument(
+        "--plan",
+        choices=["sections", "tableaux", "parties"],
+        default=os.environ.get("SFAR_PLAN", "tableaux"),
+        help="profondeur du plan de l'arbre envoyé à la formalisation : sections (~4 500 tokens en V3.1), "
+        "tableaux (~1 500, défaut) ou parties (~400) ; ou SFAR_PLAN",
+    )
     p.add_argument("--sans-r1", action="store_true", help="ne pas fournir les recommandations générales R1.x au LLM")
 
 
@@ -106,7 +113,7 @@ def _pipeline(a, llm):
 
     construire(d)  # toujours à jour avec arbre_auto.json + corrections.json
     source = None if a.sans_r1 else referentiel(d)  # PDF (V2.0) ou export texte (V3.x) : R1.x du Champ 1
-    return Pipeline(charger_arbre(d / "arbre_sfar.json"), llm, source, k=a.k)
+    return Pipeline(charger_arbre(d / "arbre_sfar.json"), llm, source, k=a.k, plan=a.plan)
 
 
 def cmd_verifier(a) -> int:
@@ -162,7 +169,7 @@ def cmd_bench(a) -> int:
     sortie = Path(a.sortie or f"resultats/{time.strftime('%Y%m%d-%H%M%S')}")
     print(f"{len(qs)} questions -> {sortie}/  (LLM {llm.description}, {a.paralleles} en parallèle, raisonnement : {llm.raisonnement})")
     lignes = executer(pipe, qs, sortie, a.paralleles, reprendre=not a.recommencer)
-    res = ecrire_synthese(lignes, sortie, llm, a.paralleles)
+    res = ecrire_synthese(lignes, sortie, llm, a.paralleles, {"plan": a.plan, "k": a.k, "sans_r1": a.sans_r1})
     o, s = res["officiel"], res["strict"]
     print()
     print(f"Officiel : {o['global']['corrects']}/{o['global']['total']} = {100 * (o['global']['taux'] or 0):.1f} %"
@@ -195,6 +202,7 @@ def cmd_revue(a) -> int:
         "raisonnement": a.raisonnement,
         "k": a.k,
         "sans_r1": a.sans_r1,
+        "plan": a.plan,
     }
     lancer(dossier_donnees(a.donnees), a.hote, a.port, a.resultats, options_llm)
     return 0

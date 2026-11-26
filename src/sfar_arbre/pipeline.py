@@ -33,7 +33,7 @@ SYSTEME = (
     "Partie > Tableau > Section > Acte. Tu réponds en JSON strict."
 )
 
-PROMPT_FORMALISATION = """Arbre de décision SFAR (identifiant puis titre ; P = partie, T = tableau, S = section) :
+PROMPT_FORMALISATION = """Plan de l'arbre de décision SFAR (identifiant puis titre ; P = partie, T = tableau, S = section) :
 {structure}
 {consigne_population}
 Question :
@@ -43,8 +43,8 @@ Transforme la question en requêtes pour retrouver les lignes de l'arbre. Répon
 - "requetes" : une requête par acte à retrouver. Si les options d'un QCM sont des actes ou des situations \
 différentes, une requête par option ("option" = la lettre). Si les options sont des molécules ou des conduites \
 pour un même acte, une seule requête (option = null). Si la question décrit plusieurs gestes, une requête par geste.
-- "zone" : l'IDENTIFIANT le plus précis de l'arbre ci-dessus qui contient l'acte (ex. "P7.T1.S8", ou "P7.T1", \
-ou "P7"), ou null si incertain. Uniquement l'identifiant, jamais le titre.
+- "zone" : l'IDENTIFIANT le plus précis du plan ci-dessus qui contient l'acte (ex. {exemple_zone}), ou null si \
+incertain. Uniquement l'identifiant, jamais le titre.
 - "acte" : le geste tel que la question le décrit, avec ses propres mots (sigles développés, qualificatifs \
 discriminants conservés : avec/sans matériel ou prothèse, voie d'abord, durée, stade, facteurs de risque). \
 Ne remplace JAMAIS le geste par un titre de section ou de tableau : la section va dans "zone". Pas de phrase.
@@ -131,19 +131,44 @@ def schema_decision(etiquettes: list[str], lettres: list[str] | None) -> dict:
 
 
 # ----------------------------------------------------------------------------- utilitaires
-def structure_arbre(arbre: dict) -> tuple[str, list[str]]:
-    """Arbre rendu avec ses identifiants courts, et la liste de ces identifiants."""
+PLANS = ("sections", "tableaux", "parties")
+
+
+def _titre_court(t: str) -> str:
+    """« Antibioprophylaxie en chirurgie X » -> « Chirurgie X » (le préfixe est commun à tout l'arbre)."""
+    t = re.sub(r"^antibioprophylaxie\s+(?:en|dans|pour)\s+(?:la |le |les |l')?", "", (t or "").strip(), flags=re.I)
+    return t[:1].upper() + t[1:]
+
+
+def structure_arbre(arbre: dict, plan: str = "sections") -> tuple[str, list[str]]:
+    """Plan de l'arbre pour la formalisation, et la liste des identifiants proposés comme zone.
+
+    ``plan`` : profondeur du plan envoyé au LLM (et des zones possibles) : ``sections`` (le plus
+    précis, ~4 500 tokens en V3.1), ``tableaux`` (~1 500) ou ``parties`` (~400). La zone n'est
+    qu'un bonus de la recherche : un plan moins profond coûte moins de tokens à chaque question.
+    Une ligne par tableau ; tableau ou section omis quand son titre répète celui du niveau au-dessus.
+    """
+    if plan not in PLANS:
+        raise ValueError(f"plan inconnu : {plan!r} (attendu : {', '.join(PLANS)})")
     lignes, ids = [], []
     for p in arbre["parties"]:
         pop = f" [{p['population']}]" if p.get("population") else ""
-        lignes.append(f"{p['id']} {p['titre']}{pop}")
+        tp = _titre_court(p["titre"])
+        lignes.append(f"{p['id']} {tp}{pop}")
         ids.append(p["id"])
+        if plan == "parties":
+            continue
         for t in p["tableaux"]:
-            lignes.append(f"  {t['id']} {t['titre']}")
+            tt = _titre_court(t["titre"])
             ids.append(t["id"])
-            for sec in t["sections"]:
-                lignes.append(f"    {sec['id']} {sec['titre']}")
-                ids.append(sec["id"])
+            titre = "" if len(p["tableaux"]) == 1 and tt.lower() == tp.lower() else f" {tt}"
+            secs = []
+            if plan == "sections":
+                ids += [s["id"] for s in t["sections"]]
+                secs = [f"{s['id']} {_titre_court(s['titre'])}" for s in t["sections"]
+                        if not (len(t["sections"]) == 1 and _titre_court(s["titre"]).lower() == tt.lower())]
+            if titre or secs:
+                lignes.append(f" {t['id']}{titre}" + (" : " + " ; ".join(secs) if secs else ""))
     return "\n".join(lignes), ids
 
 
@@ -249,20 +274,34 @@ class Resultat:
 
 class Pipeline:
     def __init__(
-        self, arbre: dict, llm: ClientLLM, chemin_pdf: str | Path | None = None, k: int = 6, seuil_proches: float = 0.05
+        self,
+        arbre: dict,
+        llm: ClientLLM,
+        chemin_pdf: str | Path | None = None,
+        k: int = 6,
+        seuil_proches: float = 0.05,
+        plan: str = "sections",
     ) -> None:
         self.arbre = arbre
         self.seuil_proches = seuil_proches
         self.llm = llm
         self.k = k
         self.index = IndexActes(arbre)
-        self.structure, self.zones = structure_arbre(arbre)
+        self.plan = plan
+        self.structure, self.zones = structure_arbre(arbre, plan)
+        self.exemple_zone = {"sections": '"P7.T1.S8", ou "P7.T1", ou "P7"', "tableaux": '"P7.T1", ou "P7"', "parties": '"P7"'}[plan]
         self.champ1 = IndexChamp1(chemin_pdf)  # PDF (V2.0) ou export texte (V3.x)
         self.referentiel = nom_referentiel(arbre)
         self.consigne_population = CONSIGNE_POPULATION if a_plusieurs_populations(arbre) else ""
 
     def formaliser(self, question: str, options: dict | None) -> dict:
-        prompt = PROMPT_FORMALISATION.format(structure=self.structure, consigne_population=self.consigne_population, question=question, options=formater_options(options))
+        prompt = PROMPT_FORMALISATION.format(
+            structure=self.structure,
+            consigne_population=self.consigne_population,
+            question=question,
+            options=formater_options(options),
+            exemple_zone=self.exemple_zone,
+        )
         return self.llm.json(
             [{"role": "system", "content": SYSTEME}, {"role": "user", "content": prompt}],
             schema_formalisation(self.zones, list(options) if options else None),

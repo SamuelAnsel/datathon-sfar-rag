@@ -456,3 +456,17 @@ def test_ldh_429_attend_le_quota(monkeypatch):
         assert attentes == [3.0, 3.0]
     finally:
         srv.shutdown()
+
+
+def test_plans_de_formalisation():
+    from sfar_arbre.pipeline import structure_arbre
+
+    arbre = charger_arbre(V31 / "arbre_sfar.json")
+    tailles = {}
+    for plan in ("sections", "tableaux", "parties"):
+        texte, zones = structure_arbre(arbre, plan)
+        tailles[plan] = len(texte)
+        assert "E9" in zones and "[nouveau-né]" in texte and "Antibioprophylaxie en" not in texte
+        assert ("P7.T1.S1" in zones) == (plan == "sections") and ("P7.T1" in zones) == (plan != "parties")
+        assert all(z in zones for z in __import__("re").findall(r"\b[PE]\d+(?:\.T\d+)?(?:\.S\d+)?\b", texte))
+    assert tailles["parties"] < tailles["tableaux"] < tailles["sections"] / 2

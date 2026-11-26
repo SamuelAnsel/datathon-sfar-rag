@@ -224,6 +224,7 @@ def rapport(lignes: list[dict], res: dict) -> str:
         f"raisonnement : {res.get('llm', {}).get('raisonnement', 'non')}  ",
         f"Appels LLM : {res.get('llm', {}).get('appels', '?')}, tokens entrée/sortie : "
         f"{res.get('llm', {}).get('tokens_entree', '?')} / {res.get('llm', {}).get('tokens_sortie', '?')}  ",
+        *([f"Pipeline : plan `{res['pipeline'].get('plan')}`, k = {res['pipeline'].get('k')}  "] if res.get("pipeline") else []),
         f"Erreurs d'exécution : {res['erreurs_execution']}",
         "",
         "| | Global | Ouvertes | QCM |",
@@ -270,9 +271,13 @@ def rapport(lignes: list[dict], res: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-def ecrire_synthese(lignes: list[dict], sortie: Path, llm: ClientLLM | None = None, paralleles: int | None = None) -> dict:
+def ecrire_synthese(
+    lignes: list[dict], sortie: Path, llm: ClientLLM | None = None, paralleles: int | None = None, pipeline: dict | None = None
+) -> dict:
     res = resume(lignes, llm)
     res["paralleles"] = paralleles
+    if pipeline:
+        res["pipeline"] = pipeline
     (sortie / "resume.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
     (sortie / "rapport.md").write_text(rapport(lignes, res), encoding="utf-8")
     return res

@@ -134,11 +134,12 @@ class Inference:
         o = dict(self.options_llm)
         k = o.pop("k", 6)
         sans_r1 = o.pop("sans_r1", False)
+        plan = o.pop("plan", "tableaux")
         if raisonnement in ("non", "auto", "decision", "tout"):
             o["raisonnement"] = raisonnement
         llm = m_llm.ClientLLM(**o)
         pdf = None if sans_r1 else referentiel(self.dossier)
-        pipe = m_pipeline.Pipeline(m_pipeline.charger_arbre(self.dossier / "arbre_sfar.json"), llm, pdf, k=k)
+        pipe = m_pipeline.Pipeline(m_pipeline.charger_arbre(self.dossier / "arbre_sfar.json"), llm, pdf, k=k, plan=plan)
         r = pipe.repondre(question, options or None)
         return {"reponse": r.reponse, "texte": r.texte, "sources": r.sources, "trace": r.trace, "llm": llm.compteurs}
 _cache_pages: dict[int, bytes] = {}

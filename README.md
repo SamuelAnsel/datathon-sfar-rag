@@ -190,8 +190,23 @@ coupée) ; le benchmark complet en fait environ 350. Suivre la consommation
 dans la tuile *LLM usage*. Chaque appel est enregistré comme trace MLflow
 dans l'expérience `llm-gateway` du projet, **lisible par tous les membres**.
 Le quota est en **tokens par minute pour toute l'équipe** (100 000 sur
-`qwen3.8-27b` au datathon), et une question V3.1 en consomme environ 5 000 à
-8 000, car le plan de l'arbre est envoyé à chaque formalisation. Sur un HTTP 429,
+`qwen3.8-27b` au datathon). Une question V3.1 consomme environ 3 000 tokens
+avec le plan par défaut (`--plan tableaux`), et 5 000 avec `--plan sections`.
+
+**Taille du contexte.** La formalisation reçoit le plan de l'arbre pour
+choisir une « zone », qui donne ensuite un bonus de recherche aux actes
+qu'elle contient. `--plan` règle la profondeur de ce plan :
+
+| `--plan` | Formalisation V3.1 | Zone proposée |
+|---|---|---|
+| `sections` | ~12 000 caractères (~4 000 tokens) | partie, tableau ou section |
+| `tableaux` (défaut) | ~4 800 caractères (~1 500 tokens) | partie ou tableau |
+| `parties` | ~3 300 caractères (~1 000 tokens) | partie |
+
+La décision fait environ 5 000 caractères (~1 700 tokens). `-k 4` (moins de
+candidats) et `--sans-r1` (sans recommandations générales) la réduisent encore.
+Le plan et `k` sont notés dans `resume.json` et `rapport.md` pour comparer les
+runs. Sur un HTTP 429,
 le bench attend l'heure de remise à zéro indiquée par la passerelle et
 réessaie, jusqu'à 20 fois. Il ne marque donc plus la question en erreur. Avec
 `--paralleles` élevé, le bench passe surtout son temps à attendre.
